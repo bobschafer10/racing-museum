@@ -1,0 +1,155 @@
+name: Recover missing CFRN 2005 numbered pages
+on:
+  push:
+    paths:
+      - '.github/workflows/paddleocr-cfrn-2005-missing-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  fresh:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - issue: '2005-02-23'
+            pages: 16
+          - issue: '2005-03-09'
+            pages: 16
+          - issue: '2005-04-06'
+            pages: 16
+          - issue: '2005-04-07'
+            pages: 20
+          - issue: '2005-04-13'
+            pages: 16
+          - issue: '2005-04-20'
+            pages: 16
+          - issue: '2005-04-27'
+            pages: 16
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out OCR runner
+        uses: actions/checkout@v4
+        with:
+          ref: paddleocr-mrn-pilot
+          filter: blob:none
+          sparse-checkout: |
+            museum-newspaper-manager/paddleocr-mrn-runner.py
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PaddleOCR CPU runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install paddlepaddle==3.2.0 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
+          python -m pip install paddleocr==3.5.0 pillow
+
+      - name: Fresh OCR ${{ matrix.issue }}
+        shell: bash
+        env:
+          PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK: 'True'
+          NEWSPAPER_PUBLICATION: checkered-flag-racing-news
+          MRN_ISSUE_DATE: ${{ matrix.issue }}
+          MRN_OUTPUT_ROOT: audit/paddleocr-cfrn-2005/${{ matrix.issue }}
+          PAGE_COUNT: ${{ matrix.pages }}
+        run: |
+          set -euo pipefail
+          MRN_PAGES_JSON="$(python - <<'PY'
+          import json,os
+          n=int(os.environ['PAGE_COUNT'])
+          print(json.dumps([f'{i:03d}.jpg' for i in range(1,n+1)]))
+          PY
+          )"
+          export MRN_PAGES_JSON
+          python museum-newspaper-manager/paddleocr-mrn-runner.py
+
+      - name: Ingest fresh OCR in small batches and verify
+        shell: bash
+        env:
+          ISSUE: ${{ matrix.issue }}
+          PAGE_COUNT: ${{ matrix.pages }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          from pathlib import Path
+
+          project='szvkleurojiwqkkztxtr'
+          issue=os.environ['ISSUE']
+          expected=int(os.environ['PAGE_COUNT'])
+          root=Path(f'audit/paddleocr-cfrn-2005/{issue}')
+          summary=json.loads((root/'summary.json').read_text(encoding='utf-8'))
+          candidates=json.loads((root/'candidates.json').read_text(encoding='utf-8')) if (root/'candidates.json').exists() else []
+          pages=[]
+          for meta in summary.get('pages',[]):
+              page=str(meta['page'])
+              stem=Path(page).stem
+              text=(root/'text'/f'{stem}-columns.txt').read_text(encoding='utf-8')
+              if not text.strip(): raise RuntimeError(f'empty OCR text: {page}')
+              pages.append({'page':page,'text':text,'meta':meta})
+          if len(pages)!=expected: raise RuntimeError(f'{issue}: expected {expected}, OCR produced {len(pages)}')
+          pages.sort(key=lambda p:p['page'])
+
+          oidc_url=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']
+          oidc_req=os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']
+          endpoint=f'https://{project}.supabase.co/functions/v1/newspaper-ocr-import'
+
+          def token():
+              sep='&' if '?' in oidc_url else '?'
+              req=urllib.request.Request(f'{oidc_url}{sep}audience=umarm-newspaper-ocr-import',headers={
+                  'Authorization':f'bearer {oidc_req}','User-Agent':'UMARM CFRN stranded OCR indexer/1.0'})
+              with urllib.request.urlopen(req,timeout=30) as r: value=json.loads(r.read().decode()).get('value')
+              if not value: raise RuntimeError('OIDC token missing')
+              return value
+
+          def post(batch):
+              body=json.dumps({'publication':'checkered-flag-racing-news','year':2005,'issue':issue,
+                  'summary':summary,'pages':batch,'candidates':candidates},separators=(',',':')).encode()
+              last=None
+              for a in range(1,8):
+                  req=urllib.request.Request(endpoint,data=body,method='POST',headers={
+                      'Authorization':f'Bearer {token()}','Content-Type':'application/json',
+                      'User-Agent':'UMARM CFRN stranded OCR indexer/1.0'})
+                  try:
+                      with urllib.request.urlopen(req,timeout=180) as r: out=json.loads(r.read().decode())
+                      if out.get('ok') and int(out.get('updated',0))==len(batch): return
+                      last=RuntimeError(f'bad response {out}')
+                  except urllib.error.HTTPError as e:
+                      detail=e.read().decode('utf-8','replace')
+                      last=RuntimeError(f'HTTP {e.code}: {detail}')
+                      if e.code<500 and e.code not in (408,409,429): raise last
+                  except Exception as e: last=e
+                  if a<7: time.sleep(min(a*5,30))
+              raise RuntimeError(f'{issue} batch failed: {last}')
+
+          done=0
+          for start in range(0,len(pages),2):
+              batch=pages[start:start+2]
+              try: post(batch)
+              except Exception:
+                  if len(batch)==1: raise
+                  for p in batch: post([p])
+              done+=len(batch)
+              print(f'INDEXED {issue}: {done}/{expected}',flush=True)
+              time.sleep(.4)
+          if done!=expected: raise RuntimeError(f'{issue}: wrote {done}, expected {expected}')
+          print(json.dumps({'ok':True,'issue':issue,'pages':done,'engine':summary.get('engine'),'model':summary.get('recognition_model')},indent=2),flush=True)
+          PY
+
+      - name: Upload OCR audit artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfrn-2005-${{ matrix.issue }}-recovery
+          path: audit/paddleocr-cfrn-2005/${{ matrix.issue }}
+          if-no-files-found: warn
+          retention-days: 30
