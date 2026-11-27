@@ -133,6 +133,9 @@ const CFRN_1980S_PAGE_COUNTS: Record<string, number> = {
   "1987-10-21": 16,
   "1987-11-11": 16,
   "1987-12-16": 32,
+  "1988-01-13": 16,
+  "1988-02-03": 16,
+  "1988-03-09": 24,
   "1988-03-23": 24,
   "1988-04-06": 20,
   "1988-04-13": 16,
@@ -159,7 +162,10 @@ const CFRN_1980S_PAGE_COUNTS: Record<string, number> = {
   "1988-09-07": 24,
   "1988-09-14": 8,
   "1988-09-28": 1,
+  "1988-10-05": 16,
   "1988-10-19": 16,
+  "1988-11-09": 24,
+  "1988-12-14": 40,
 }
 
 const CFRN_1992_PAGE_COUNTS: Record<string, number> = {
@@ -415,7 +421,7 @@ async function getHistoricalCfrnOcrIssues(): Promise<NewspaperIssue[]> {
   const rows: OcrArchiveRow[] = []
   const pageSize = 1000
 
-  // The 1980-1987 CFRN batches were uploaded after the checked-in manifest had
+  // The 1980-1988 CFRN batches were uploaded after the checked-in manifest had
   // already advanced into later years. Query this bounded historical window so
   // those preserved issues are included in the public archive inventory.
   for (let offset = 0; ; offset += pageSize) {
@@ -425,7 +431,7 @@ async function getHistoricalCfrnOcrIssues(): Promise<NewspaperIssue[]> {
       .eq("publication_code", "checkered-flag-racing-news")
       .eq("status", "complete")
       .gte("issue_date", "1980-01-01")
-      .lte("issue_date", "1987-12-31")
+      .lte("issue_date", "1988-12-31")
       .order("issue_date", { ascending: true })
       .order("page_label", { ascending: true })
       .range(offset, offset + pageSize - 1)
@@ -737,7 +743,7 @@ async function loadNewspaperIssues(): Promise<NewspaperIssue[]> {
 // Newspaper manifests and OCR-complete issue lists change only during imports.
 // Avoid rescanning the OCR tables for every individual issue visit.
 // Revalidate at most twice daily, while keeping the checked-in manifest fallback.
-const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v6"], {
+const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v7"], {
   revalidate: 43200,
   tags: ["museum-newspapers"],
 })
