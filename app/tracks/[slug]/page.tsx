@@ -120,6 +120,7 @@ export default async function TrackProfilePage({
       .select("track_slug,track_name,driver_name,driver_slug,win_count")
       .eq("track_slug", slug)
       .order("win_count", { ascending: false })
+      .order("driver_name", { ascending: true })
       .limit(1000),
 
     supabase
@@ -142,7 +143,7 @@ export default async function TrackProfilePage({
         "track_slug,race_date,class_name,first_place_name:first_place_driver,first_place_slug:first_place_driver_slug,second_place_name:second_place_driver,second_place_slug:second_place_driver_slug,third_place_name:third_place_driver,third_place_slug:third_place_driver_slug"
       )
       .eq("track_slug", slug)
-      .order("race_date", { ascending: false })
+      .order("race_date", { ascending: false, nullsFirst: false })
       .order("class_name", { ascending: true })
       .limit(16),
 
@@ -175,7 +176,7 @@ export default async function TrackProfilePage({
     new Set((resultYears || []).map((row: any) => Number(row.result_year)).filter(Boolean))
   ).sort((a, b) => a - b)
 
-  const firstArchiveYear = availableYears[0] || track.first_year || null
+  const firstArchiveYear = availableYears[0] && track.first_year ? Math.min(availableYears[0], track.first_year) : availableYears[0] || track.first_year || null
   const lastArchiveYear =
     availableYears[availableYears.length - 1] || track.last_year || null
   const archiveSpan =
@@ -279,7 +280,7 @@ export default async function TrackProfilePage({
               {track.configuration ? (
                 <span className={styles.heroFact}>
                   <span className={styles.heroFactIcon}>⬭</span>
-                  {track.configuration}
+                  {track.configuration.replace(/_/g, " ").replace(/\btrack\b/i, "").trim()}
                 </span>
               ) : null}
               {track.surface_type ? (
@@ -557,7 +558,7 @@ export default async function TrackProfilePage({
                   <tbody>
                     {recentResults.map((result: any, index: number) => (
                       <tr key={`${result.race_date}-${result.class_name}-${index}`}>
-                        <td>{formatDate(result.race_date)}</td>
+                        <td>{result.race_date ? formatDate(result.race_date) : "Date unknown"}</td>
                         <td>{result.class_name || "Unknown Division"}</td>
                         <td>{driverCell(result.first_place_name, result.first_place_slug)}</td>
                       </tr>
@@ -590,7 +591,7 @@ export default async function TrackProfilePage({
                 {track.configuration ? (
                   <div className={styles.infoRow}>
                     <span className={styles.infoLabel}>Configuration</span>
-                    <span className={styles.infoValue}>{track.configuration}</span>
+                    <span className={styles.infoValue}>{track.configuration.replace(/_/g, " ").replace(/\btrack\b/i, "").trim()}</span>
                   </div>
                 ) : null}
                 <div className={styles.infoRow}>
