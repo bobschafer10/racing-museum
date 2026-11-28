@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { extract } from '@/scripts/nie/extract.mjs'
+import { extract } from '@/lib/newspaper-intelligence.mjs'
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 

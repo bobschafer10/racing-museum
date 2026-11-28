@@ -19,6 +19,7 @@ type Row = {
   proposed_position?: number
   issue_date: string
   page_label: string
+  storage_path?: string
   race_date?: string
   season_year?: number
   division_name?: string
@@ -126,7 +127,8 @@ export default function NewspaperAudit() {
       <section aria-label="Audit comparisons">
         {rows.map(row => {
           const key = row.fact_id ?? `${row.page_id}-${row.block_no}-${row.proposed_position}`
-          const issue = scope ? `/media/newspapers/${scope.publication}/${row.issue_date}` : undefined
+          const pageQuery = row.storage_path ? `?ocrPath=${encodeURIComponent(row.storage_path)}` : ''
+          const issue = scope ? `/media/newspapers/${scope.publication}/${row.issue_date}${pageQuery}` : undefined
           const canApply = row.kind === 'result'
             ? row.race_id && ['missing', 'conflict'].includes(row.comparison || '')
             : ['standing','championship'].includes(row.kind || '') && row.comparison === 'missing'
@@ -137,7 +139,7 @@ export default function NewspaperAudit() {
                 {' '}{row.position ?? row.proposed_position}. {row.driver_name || row.raw_name}
                 {row.points != null && ` (${row.points} points)`} · {row.comparison || row.review_status}
               </summary>
-              <p><a href={issue} target="_blank" rel="noreferrer">Open issue</a> · {row.page_label}
+              <p><a href={issue} target="_blank" rel="noreferrer">Open source scan</a> · {row.page_label}
                 {row.current_position != null && ` · Museum position ${row.current_position}`}
               </p>
               <pre style={{ whiteSpace: 'pre-wrap' }}>{row.evidence}</pre>
