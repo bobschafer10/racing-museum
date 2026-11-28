@@ -1,0 +1,11 @@
+import {createClient} from '@supabase/supabase-js';
+const {SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY}=process.env;
+if(!SUPABASE_URL||!SUPABASE_SERVICE_ROLE_KEY)throw Error('Missing server credentials');
+const db=createClient(SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+const args=process.argv.slice(2);
+const filters=args.length?JSON.parse(args[0]):null;
+const allowed=new Set(['p_publication','p_year_from','p_year_to','p_track','p_driver','p_division','p_kind','p_status','p_limit','p_after']);
+if(filters && (typeof filters!=='object'||Array.isArray(filters)||Object.keys(filters).some(k=>!allowed.has(k))))throw Error('Invalid report filters');
+const {data,error}=await db.rpc(filters?'nie_report':'nie_job_summary',filters||{});
+if(error)throw Error(error.message);
+console.log(JSON.stringify(data,null,2));
