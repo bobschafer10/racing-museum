@@ -1,26 +1,36 @@
-import {createClient} from '@supabase/supabase-js';
-import {extract} from './extract.mjs';
-const env=process.env;
-for(const key of ['SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','OPENAI_API_KEY','NIE_MODEL','NIE_JOB_ID','NIE_MAX_PAGES']) if(!env[key]) throw Error('Missing '+key);
-const job=Number(env.NIE_JOB_ID), limit=Number(env.NIE_MAX_PAGES);
-if(!Number.isSafeInteger(job)||job<1||!Number.isSafeInteger(limit)||limit<1||limit>1000) throw Error('Invalid job or page limit');
-const db=createClient(env.SUPABASE_URL,env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-async function rpc(name,args){const {data,error}=await db.rpc(name,args);if(error)throw Error(error.message);return data;}
-let stopping=false;
-process.on('SIGTERM',()=>{stopping=true;});
-process.on('SIGINT',()=>{stopping=true;});
-for(let i=0;i<limit&&!stopping;i++){
- const page=await rpc('nie_claim_page',{p_job:job});
- if(!page)break;
- if(page.skipped)continue;
- try{
-  if(page.ocr_text.length>100000)throw Error('Oversized OCR requires review');
-  const {output,usage}=await extract(page,{apiKey:env.OPENAI_API_KEY,model:env.NIE_MODEL});
-  console.log(JSON.stringify({page:page.id,usage}));
-  await rpc('nie_finish_page',{p_page:page.id,p_attempt:page.attempts,p_output:output});
- }catch(e){
-  await rpc('nie_fail_page',{p_page:page.id,p_attempt:page.attempts,p_error:String(e.message).slice(0,500)});
-  console.error('Page failed',page.id);
-  break;
- }
+import { createClient } from '@supabase/supabase-js';
+import { extract } from './extract.mjs';
+
+const { SUPABASE_URL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
+const url = SUPABASE_URL || NEXT_PUBLIC_SUPABASE_URL;
+if (!url || !SUPABASE_SERVICE_ROLE_KEY) throw Error('Missing server credentials');
+const [publication, yearText, track] = process.argv.slice(2);
+const year = Number(yearText);
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+if (!slug.test(publication || '') || !slug.test(track || '') || !Number.isInteger(year) || year < 1900 || year > 2100) {
+  throw Error('Usage: node scripts/nie/worker.mjs <publication> <year> <track-slug>');
 }
+
+const db = createClient(url, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+async function rpc(name, args) {
+  const { data, error } = await db.rpc(name, args);
+  if (error) throw Error(error.message);
+  return data;
+}
+
+let stop = false;
+process.on('SIGTERM', () => { stop = true; });
+process.on('SIGINT', () => { stop = true; });
+let after = 0;
+let scanned = 0;
+while (!stop) {
+  const pages = await rpc('nie_layout_pages', { p_publication: publication, p_year: year, p_track: track, p_after: after });
+  if (!pages.length) break;
+  if (stop) break;
+  await rpc('nie_store_local_batch', {
+    p_pages: pages.map(page => ({ source: page.id, hash: page.ocr_hash, output: extract(page) })),
+  });
+  after = pages.at(-1).id;
+  scanned += pages.length;
+}
+console.log(JSON.stringify({ publication, year, track, scanned, stopped: stop }));
