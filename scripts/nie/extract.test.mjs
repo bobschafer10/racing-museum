@@ -57,3 +57,8 @@ test('restores a wrapped feature list from interleaved OCR line coordinates', ()
   ]);
   assert.ok(rows.every(r => ocr_text.includes(r.evidence)));
 });
+
+test('holds positions after OCR loses a separator between two finishers', () => {
+  const rows = parse('Sportsman Feature: Tom Bromley, New Berlin; Ron Howden, Richfield Art Wachs, Hartford; Lee Sohns, Waterford');
+  assert.deepEqual(rows.map(row => [row.driver_name,row.position]), [['Tom Bromley',1]]);
+});

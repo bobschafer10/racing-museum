@@ -22,7 +22,11 @@ function raceDate(header, issueDate) {
 }
 
 function driver(text) {
-  const name = text.split(/,(?!\s*(?:Jr|Sr)\b)/i)[0].trim();
+  const [driverName, ...hometown] = text.split(/,(?!\s*(?:Jr|Sr)\b)/i);
+  // A dropped semicolon can merge two finishers into one token. Do not
+  // assign positions past that break in an unnumbered list.
+  if (hometown.length > 2 || (hometown.length === 2 && !/^\s*[A-Z]{2}\.?\s*$/.test(hometown[1]))) return null;
+  const name = driverName.trim();
   return namePattern.test(name.replace(/,/, '')) ? name : null;
 }
 
