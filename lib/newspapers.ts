@@ -166,6 +166,12 @@ const CFRN_1980S_PAGE_COUNTS: Record<string, number> = {
   "1988-10-19": 16,
   "1988-11-09": 24,
   "1988-12-14": 40,
+  "1989-01-11": 16,
+  "1989-02-08": 24,
+  "1989-03-08": 24,
+  "1989-03-22": 20,
+  "1989-04-05": 16,
+  "1989-11-08": 16,
 }
 
 const CFRN_1992_PAGE_COUNTS: Record<string, number> = {
@@ -743,7 +749,7 @@ async function loadNewspaperIssues(): Promise<NewspaperIssue[]> {
 // Newspaper manifests and OCR-complete issue lists change only during imports.
 // Avoid rescanning the OCR tables for every individual issue visit.
 // Revalidate at most twice daily, while keeping the checked-in manifest fallback.
-const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v7"], {
+const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v8"], {
   revalidate: 43200,
   tags: ["museum-newspapers"],
 })
