@@ -64,13 +64,26 @@ export default function NewspaperAudit() {
         } while (cursor !== null)
         mode = 'report'
       }
-      const data = await audit(pin, { ...selected, action: mode, after })
+      let data = await audit(pin, { ...selected, action: mode, after })
+      let usedQueue = false
+      if (mode === 'report' && after === 0 && data.rows.length === 0) {
+        const queue = await audit(pin, { ...selected, action: 'legacy' })
+        if (queue.rows.length || queue.next !== null) {
+          data = queue
+          mode = 'legacy'
+          usedQueue = true
+        }
+      }
       setAction(mode)
       setScope(selected)
       setNext(data.next)
       setRows(previous => after ? [...previous, ...data.rows] : data.rows)
-      setStatus(scanned ? `${scanned} archive pages scanned. ${data.rows.length} comparison rows shown.` :
-        data.rows.length ? `${data.rows.length} rows loaded.` : 'No rows found for this page of the audit.')
+      const scanStatus = scanned ? `${scanned} archive pages scanned. ` : ''
+      const resultStatus = mode === 'legacy'
+        ? `${data.rows.length} candidates shown for source review.`
+        : data.rows.length ? `${data.rows.length} comparison rows shown.`
+          : 'No extracted entries could be compared for this track.'
+      setStatus(scanStatus + (usedQueue ? 'No direct comparisons. ' : '') + resultStatus)
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'The audit failed.')
     } finally {
