@@ -1,0 +1,90 @@
+name: CFRN 1983 five-issue OCR
+on:
+  push:
+    branches: [paddleocr-mrn-pilot]
+    paths: ['.github/workflows/paddleocr-cfrn-1983-five.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        run: |
+          echo 'matrix={"include":[{"issue":"1983-02-09","pages_json":"[\"front-cover.jpg\",\"001.jpg\",\"002.jpg\",\"003.jpg\",\"004.jpg\",\"005.jpg\",\"006.jpg\",\"007.jpg\",\"008.jpg\",\"009.jpg\",\"010.jpg\",\"011.jpg\",\"012.jpg\",\"013.jpg\",\"014.jpg\",\"015.jpg\",\"016.jpg\",\"017.jpg\",\"018.jpg\",\"019.jpg\",\"020.jpg\",\"021.jpg\",\"022.jpg\",\"023.jpg\",\"024.jpg\",\"025.jpg\",\"026.jpg\",\"027.jpg\",\"028.jpg\",\"back-cover.jpg\"]"},{"issue":"1983-03-09","pages_json":"[\"front-cover.jpg\",\"001.jpg\",\"002.jpg\",\"003.jpg\",\"004.jpg\",\"005.jpg\",\"006.jpg\",\"007.jpg\",\"008.jpg\",\"009.jpg\",\"010.jpg\",\"011.jpg\",\"012.jpg\",\"013.jpg\",\"014.jpg\",\"015.jpg\",\"016.jpg\",\"017.jpg\",\"018.jpg\",\"019.jpg\",\"020.jpg\",\"021.jpg\",\"022.jpg\",\"023.jpg\",\"024.jpg\",\"025.jpg\",\"026.jpg\",\"027.jpg\",\"028.jpg\",\"029.jpg\",\"030.jpg\",\"031.jpg\",\"032.jpg\",\"back-cover.jpg\"]"},{"issue":"1983-04-13","pages_json":"[\"front-cover.jpg\",\"001.jpg\",\"002.jpg\",\"003.jpg\",\"004.jpg\",\"005.jpg\",\"006.jpg\",\"007.jpg\",\"008.jpg\",\"009.jpg\",\"010.jpg\",\"011.jpg\",\"012.jpg\",\"013.jpg\",\"014.jpg\",\"015.jpg\",\"016.jpg\",\"017.jpg\",\"018.jpg\",\"019.jpg\",\"020.jpg\",\"021.jpg\",\"022.jpg\",\"023.jpg\",\"024.jpg\",\"back-cover.jpg\"]"},{"issue":"1983-11-09","pages_json":"[\"front-cover.jpg\",\"001.jpg\",\"002.jpg\",\"003.jpg\",\"004.jpg\",\"005.jpg\",\"006.jpg\",\"007.jpg\",\"008.jpg\",\"009.jpg\",\"010.jpg\",\"011.jpg\",\"012.jpg\",\"083.jpg\",\"014.jpg\",\"015.jpg\",\"016.jpg\",\"017.jpg\",\"018.jpg\",\"019.jpg\",\"020.jpg\",\"back-cover.jpg\"]"},{"issue":"1983-12-14","pages_json":"[\"front-cover.jpg\",\"001.jpg\",\"002.jpg\",\"003.jpg\",\"004.jpg\",\"005.jpg\",\"006.jpg\",\"007.jpg\",\"008.jpg\",\"009.jpg\",\"010.jpg\",\"011.jpg\",\"012.jpg\",\"013.jpg\",\"014.jpg\",\"015.jpg\",\"016.jpg\",\"017.jpg\",\"018.jpg\",\"019.jpg\",\"020.jpg\",\"021.jpg\",\"022.jpg\",\"023.jpg\",\"024.jpg\",\"back-cover.jpg\"]"}]}' >> "$GITHUB_OUTPUT"
+  ocr:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: paddleocr-mrn-pilot
+          sparse-checkout: museum-newspaper-manager/paddleocr-mrn-runner.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install PaddleOCR CPU runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install paddlepaddle==3.2.0 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
+          python -m pip install paddleocr==3.5.0 pillow
+      - name: OCR issue
+        env:
+          NEWSPAPER_PUBLICATION: checkered-flag-racing-news
+          MRN_ISSUE_DATE: ${{ matrix.issue }}
+          MRN_PAGES_JSON: ${{ matrix.pages_json }}
+          MRN_OUTPUT_ROOT: audit/paddleocr-cfrn-1983/${{ matrix.issue }}
+        run: python museum-newspaper-manager/paddleocr-mrn-runner.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfrn-1983-${{ matrix.issue }}
+          path: audit/paddleocr-cfrn-1983/${{ matrix.issue }}
+          if-no-files-found: error
+  ingest:
+    needs: ocr
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cfrn-1983-*
+          path: collected
+      - name: Import OCR pages
+        run: |
+          set -euo pipefail
+          TOKEN="$(curl -fsSL -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=umarm-newspaper-ocr-import" | jq -r '.value')"
+          test -n "$TOKEN"
+          echo "::add-mask::$TOKEN"
+          total=0
+          while IFS= read -r summary; do
+            issue_dir="$(dirname "$summary")"
+            python - "$issue_dir" > /tmp/ocr-payload.json <<'PY'
+          import json, sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          summary=json.loads((root/'summary.json').read_text(encoding='utf-8'))
+          candidates=json.loads((root/'candidates.json').read_text(encoding='utf-8'))
+          pages=[]
+          for meta in summary['pages']:
+              page=str(meta['page'])
+              content=(root/'text'/f'{Path(page).stem}-columns.txt').read_text(encoding='utf-8')
+              pages.append({'page':page,'text':content,'meta':meta})
+          print(json.dumps({'publication':'checkered-flag-racing-news','year':1983,'issue':summary['issue_date'],'summary':summary,'pages':pages,'candidates':candidates},separators=(',',':')))
+          PY
+            response="$(curl -fsSL -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' --data-binary @/tmp/ocr-payload.json 'https://szvkleurojiwqkkztxtr.supabase.co/functions/v1/newspaper-ocr-import')"
+            echo "$response"
+            updated="$(echo "$response" | jq -r '.updated // 0')"
+            total=$((total + updated))
+          done < <(find collected -name summary.json -print | sort)
+          echo "Imported searchable scans: $total / 138"
+          test "$total" -eq 138
