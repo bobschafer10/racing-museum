@@ -73,9 +73,9 @@ function dailyPick<T>(items: T[]): T | null {
 }
 
 function photoStorageUrl(photo?: PhotoRow | null) {
-  if (!photo?.file_name || !photo?.track_slug) return ''
+  if (!photo?.file_name) return ''
   return getPhotoUrl(
-    `photos/master/${photo.track_slug}/${photo.year || 'unknown-year'}/${photo.file_name}`,
+    `photos/master/${photo.track_slug || 'unknown-track'}/${photo.year || 'unknown-year'}/${photo.file_name}`,
   )
 }
 
@@ -203,8 +203,7 @@ export default async function Home() {
       .from('photos')
       .select('file_name,driver_slug,track_slug,photographer_slug,credit_type,year,sequence')
       .eq('driver_slug', featuredDriver.driver_slug)
-      .not('track_slug', 'is', null)
-      .not('track_slug', 'in', '("unknown-track","unknown")')
+      .eq('credit_type', 'photo')
       .order('sequence', { ascending: false, nullsFirst: false })
       .limit(1)
       .maybeSingle()
