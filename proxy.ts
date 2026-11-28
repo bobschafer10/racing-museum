@@ -8,7 +8,9 @@ export function proxy(request: NextRequest) {
 
   // Keep Render's lightweight health probe local so the legacy service stays
   // stable while every public request is sent to the authoritative Vercel site.
-  if (request.nextUrl.pathname === '/api/homepage-health') return NextResponse.next()
+  if (['/api/homepage-health', '/admin/newspaper-audit', '/api/newspaper-audit'].includes(request.nextUrl.pathname)) {
+    return NextResponse.next()
+  }
 
   const canonical = new URL(request.nextUrl.pathname + request.nextUrl.search, CANONICAL_MUSEUM)
   return NextResponse.redirect(canonical, 308)
