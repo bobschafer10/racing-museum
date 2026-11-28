@@ -108,7 +108,11 @@ const CFRN_1980S_PAGE_COUNTS: Record<string, number> = {
   "1982-03-03": 28,
   "1982-11-10": 16,
   "1982-12-15": 40,
+  "1983-02-09": 28,
+  "1983-03-09": 32,
+  "1983-04-13": 24,
   "1983-11-09": 20,
+  "1983-12-14": 24,
   "1984-01-11": 12,
   "1984-02-08": 16,
   "1984-02-29": 28,
@@ -494,7 +498,7 @@ function mrn1978Pages(issueDate: string, count: number) {
 
 function cfrn1976Pages(issueDate: string, start: number, end: number) {
   return Array.from({ length: end - start + 1 }, (_, i) => start + i).map(
-    (page) => `${CFRN_STORAGE_ROOT}/${issueDate}/${String(page).padStart(3, "0")}.jpg`
+    (page) => `${CFRN_STORAGE_ROOT}/${issueDate}/${issueDate === "1983-11-09" && page === 13 ? "083" : String(page).padStart(3, "0")}.jpg`
   )
 }
 
@@ -754,7 +758,7 @@ async function loadNewspaperIssues(): Promise<NewspaperIssue[]> {
 // Newspaper manifests and OCR-complete issue lists change only during imports.
 // Avoid rescanning the OCR tables for every individual issue visit.
 // Revalidate at most twice daily, while keeping the checked-in manifest fallback.
-const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v10"], {
+const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v11"], {
   revalidate: 43200,
   tags: ["museum-newspapers"],
 })
