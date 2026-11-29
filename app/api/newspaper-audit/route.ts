@@ -8,6 +8,17 @@ function reply(body: unknown, status = 200) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 }
 
+function databaseFailure(error: { code?: string; message: string }, write = false) {
+  const retryable = /^(?:50[234]|52[0-9]|57014|PGRST00[0-3])$/.test(error.code || '') ||
+    /<!doctype html|<html|timeout|timed out|fetch failed|connection/i.test(error.message)
+  if (retryable) {
+    return reply({ error: write
+      ? 'The museum database did not confirm the change. Refresh the comparisons before applying it again.'
+      : 'The museum database is temporarily unavailable or took too long to respond. Try the audit again shortly.' }, 503)
+  }
+  return reply({ error: write ? error.message : 'The museum database could not complete the audit request.' }, write ? 409 : 502)
+}
+
 function checkPin(value: string, expected: string) {
   const digest = (text: string) => createHash('sha256').update(text).digest()
   return timingSafeEqual(digest(value), digest(expected))
@@ -35,13 +46,13 @@ export async function POST(request: Request) {
       const { data, error } = await db.rpc('nie_apply_reviewed_season_record', {
         p_fact: body.fact, p_review_note: body.note.trim(),
       })
-      return error ? reply({ error: error.message }, 409) : reply({ result: data })
+      return error ? databaseFailure(error, true) : reply({ result: data })
     }
     const { data, error } = await db.rpc('nie_apply_reviewed_result', {
       p_fact: body.fact, p_expected_result: body.expectedResult,
       p_expected_position: body.expectedPosition, p_review_note: body.note.trim(),
     })
-    return error ? reply({ error: error.message }, 409) : reply({ result: data })
+    return error ? databaseFailure(error, true) : reply({ result: data })
   }
 
   const { publication, year, track, action, after = 0 } = body
@@ -54,25 +65,25 @@ export async function POST(request: Request) {
   const scope = { p_publication: publication, p_year: year, p_track: track, p_after: after }
   if (action === 'legacy') {
     const { data, error } = await db.rpc('nie_audit_queue', { p_track: track, p_year: year, p_limit: 100, p_offset: after })
-    if (error) return reply({ error: error.message }, 502)
+    if (error) return databaseFailure(error)
     const rows = data || []
     return reply({ rows: rows.filter((row: { publication_code: string }) => row.publication_code === publication),
       next: rows.length === 100 ? after + 100 : null })
   }
   if (action === 'report') {
     const { data, error } = await db.rpc('nie_local_report', scope)
-    if (error) return reply({ error: error.message }, 502)
+    if (error) return databaseFailure(error)
     const rows = data || []
     return reply({ rows, next: rows.length === 100 ? rows.at(-1).fact_id : null })
   }
 
   const { data: pages, error } = await db.rpc('nie_layout_pages', scope)
-  if (error) return reply({ error: error.message }, 502)
+  if (error) return databaseFailure(error)
   if (pages?.length) {
     const { error: storeError } = await db.rpc('nie_store_local_batch', {
       p_pages: pages.map(page => ({ source: page.id, hash: page.ocr_hash, output: extract(page) })),
     })
-    if (storeError) return reply({ error: storeError.message }, 502)
+    if (storeError) return databaseFailure(storeError)
   }
   return reply({ pages: pages?.length || 0, next: pages?.length === 12 ? pages.at(-1).id : null })
 }
