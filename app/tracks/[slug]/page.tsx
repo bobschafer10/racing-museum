@@ -140,11 +140,12 @@ export default async function TrackProfilePage({
     supabase
       .from("track_full_results_view")
       .select(
-        "track_slug,race_date,class_name,first_place_name:first_place_driver,first_place_slug:first_place_driver_slug,second_place_name:second_place_driver,second_place_slug:second_place_driver_slug,third_place_name:third_place_driver,third_place_slug:third_place_driver_slug"
+        "race_id,track_slug,race_date,class_name,first_place_name:first_place_driver,first_place_slug:first_place_driver_slug,second_place_name:second_place_driver,second_place_slug:second_place_driver_slug,third_place_name:third_place_driver,third_place_slug:third_place_driver_slug"
       )
       .eq("track_slug", slug)
       .order("race_date", { ascending: false, nullsFirst: false })
       .order("class_name", { ascending: true })
+      .order("race_id", { ascending: true })
       .limit(16),
 
     supabase
