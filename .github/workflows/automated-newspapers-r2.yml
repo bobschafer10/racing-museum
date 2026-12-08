@@ -12,9 +12,7 @@ on:
         required: true
         default: '3'
         type: string
-  schedule:
-    # Run hourly, up to six batches. Concurrency prevents overlapping runs.
-    - cron: '17 * * * *'
+  # Scheduled migration paused pending R2 credential and current inventory reconciliation.
 permissions:
   contents: read
   actions: write
