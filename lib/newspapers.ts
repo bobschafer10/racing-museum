@@ -186,20 +186,35 @@ const CFRN_1980S_PAGE_COUNTS: Record<string, number> = {
 const CFRN_1992_PAGE_COUNTS: Record<string, number> = {
   "1992-01-08": 16,
   "1992-02-05": 20,
+  "1992-03-04": 20,
   "1992-03-18": 16,
   "1992-04-08": 36,
   "1992-04-15": 16,
   "1992-04-22": 20,
   "1992-04-29": 24,
   "1992-05-06": 28,
+  "1992-05-13": 32,
+  "1992-05-20": 32,
+  "1992-05-27": 32,
+  "1992-06-03": 36,
+  "1992-06-10": 36,
   "1992-06-17": 36,
   "1992-07-01": 40,
+  "1992-07-08": 36,
   "1992-07-15": 28,
+  "1992-07-22": 36,
+  "1992-07-29": 36,
+  "1992-08-05": 32,
+  "1992-08-12": 32,
   "1992-08-19": 36,
   "1992-08-26": 36,
   "1992-09-09": 32,
+  "1992-09-16": 28,
+  "1992-09-23": 28,
   "1992-09-30": 20,
   "1992-10-07": 20,
+  "1992-10-21": 24,
+  "1992-11-18": 20,
   "1992-12-09": 19,
 }
 
@@ -758,7 +773,7 @@ async function loadNewspaperIssues(): Promise<NewspaperIssue[]> {
 // Newspaper manifests and OCR-complete issue lists change only during imports.
 // Avoid rescanning the OCR tables for every individual issue visit.
 // Revalidate at most twice daily, while keeping the checked-in manifest fallback.
-const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v11"], {
+const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v12"], {
   revalidate: 43200,
   tags: ["museum-newspapers"],
 })
