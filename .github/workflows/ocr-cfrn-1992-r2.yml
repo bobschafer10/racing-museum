@@ -1,0 +1,48 @@
+name: OCR 460 newly archived CFRN 1992 pages
+on:
+  push:
+    paths:
+      - '.github/workflows/ocr-cfrn-1992-r2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cfrn-1992-ocr-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        group: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native Tesseract and R2 client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-eng
+          python -m pip install 'boto3>=1.35,<2' 'requests>=2.32,<3'
+          tesseract --version
+          python -m py_compile scripts/ocr_cfrn_1992_r2.py
+      - name: Process original verified scans and insert missing OCR records
+        env:
+          OCR_GROUP: ${{ matrix.group }}
+          SUPABASE_URL: ${{ secrets.MIGRATION_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.MIGRATION_SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ENDPOINT: ${{ secrets.MIGRATION_R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.MIGRATION_R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.MIGRATION_R2_SECRET_ACCESS_KEY }}
+        run: python -u scripts/ocr_cfrn_1992_r2.py
+      - name: Preserve issue OCR text and completion audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfrn-1992-ocr-group-${{ matrix.group }}
+          path: ocr-reports/
+          if-no-files-found: warn
