@@ -1,0 +1,768 @@
+{
+  "photographer_slug": "neil-miller",
+  "photographer_name": "Neil Eric Miller",
+  "business_alias": "Photo Finishes",
+  "audit_date": "2026-12-12",
+  "source": "public.newspaper_ocr_search_pages",
+  "scope": "MRN and CFRN, available OCR from 1985 onward",
+  "status": "OCR credit index; no individual photographs cropped or registered. Credit counts are printed credit occurrences, not unique photographs.",
+  "totals": {
+    "checkered-flag-racing-news": {
+      "pages": 80,
+      "credits": 151
+    },
+    "midwest-racing-news": {
+      "pages": 3,
+      "credits": 3
+    }
+  },
+  "pages": [
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-05-10",
+      "page_label": "004.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-05-10/004.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-05-10/004.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-05-10",
+      "page_label": "015.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-05-10/015.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-05-10/015.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-05-10",
+      "page_label": "022.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-05-10/022.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-05-10/022.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-05-17",
+      "page_label": "006.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-05-17/006.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-05-17/006.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-06-07",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-06-07/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-06-07/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-06-14",
+      "page_label": "005.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-06-14/005.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-06-14/005.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-06-21",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-06-21/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-06-21/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-06-21",
+      "page_label": "002.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-06-21/002.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-06-21/002.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-06-21",
+      "page_label": "016.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-06-21/016.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-06-21/016.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-06-21",
+      "page_label": "029.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-06-21/029.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-06-21/029.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-07-12",
+      "page_label": "007.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-07-12/007.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-07-12/007.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-07-26",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-07-26/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-07-26/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-07-26",
+      "page_label": "014.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-07-26/014.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-07-26/014.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-07-26",
+      "page_label": "035.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-07-26/035.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-07-26/035.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-08-02",
+      "page_label": "016.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-08-02/016.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-08-02/016.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-08-02",
+      "page_label": "034.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-08-02/034.jpg",
+      "n": 4,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-08-02/034.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-08-09",
+      "page_label": "015.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-08-09/015.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-08-09/015.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-08-23",
+      "page_label": "006.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-08-23/006.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-08-23/006.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-08-23",
+      "page_label": "018.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-08-23/018.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-08-23/018.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-09-13",
+      "page_label": "010.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-09-13/010.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-09-13/010.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-09-13",
+      "page_label": "022.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-09-13/022.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-09-13/022.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-09-27",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-09-27/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-09-27/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1995-09-27",
+      "page_label": "003.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1995-09-27/003.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1995-09-27/003.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-04-03",
+      "page_label": "015.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-04-03/015.jpg",
+      "n": 4,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-04-03/015.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-04-17",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-04-17/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-04-17/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-04-17",
+      "page_label": "012.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-04-17/012.jpg",
+      "n": 4,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-04-17/012.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-05-08",
+      "page_label": "008.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-05-08/008.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-05-08/008.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-05-08",
+      "page_label": "017.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-05-08/017.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-05-08/017.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-05-08",
+      "page_label": "028.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-05-08/028.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-05-08/028.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-05-15",
+      "page_label": "015.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-05-15/015.jpg",
+      "n": 4,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-05-15/015.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-05-15",
+      "page_label": "022.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-05-15/022.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-05-15/022.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-05-15",
+      "page_label": "025.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-05-15/025.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-05-15/025.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-05-15",
+      "page_label": "028.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-05-15/028.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-05-15/028.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-05-22",
+      "page_label": "010.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-05-22/010.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-05-22/010.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-05-22",
+      "page_label": "012.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-05-22/012.jpg",
+      "n": 4,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-05-22/012.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-06-05",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-06-05/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-06-05/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-06-05",
+      "page_label": "013.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-06-05/013.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-06-05/013.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-06-19",
+      "page_label": "016.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-06-19/016.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-06-19/016.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-06-19",
+      "page_label": "018.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-06-19/018.jpg",
+      "n": 4,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-06-19/018.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-06-19",
+      "page_label": "019.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-06-19/019.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-06-19/019.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-07-17",
+      "page_label": "021.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-07-17/021.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-07-17/021.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-10-02",
+      "page_label": "015.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-10-02/015.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-10-02/015.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1996-12-11",
+      "page_label": "006.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1996-12-11/006.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1996-12-11/006.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1998-04-29",
+      "page_label": "007.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1998-04-29/007.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1998-04-29/007.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1998-06-24",
+      "page_label": "021.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1998-06-24/021.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1998-06-24/021.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1999-07-28",
+      "page_label": "014.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1999-07-28/014.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1999-07-28/014.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "1999-10-20",
+      "page_label": "010.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/1999-10-20/010.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1999-10-20/010.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2000-02-09",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2000-02-09/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2000-02-09/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2000-02-09",
+      "page_label": "009.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2000-02-09/009.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2000-02-09/009.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2000-03-15",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2000-03-15/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2000-03-15/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2000-10-04",
+      "page_label": "016.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2000-10-04/016.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2000-10-04/016.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-02-07",
+      "page_label": "002.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-02-07/002.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-02-07/002.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-02-07",
+      "page_label": "003.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-02-07/003.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-02-07/003.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-02-28",
+      "page_label": "009.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-02-28/009.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-02-28/009.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-02-28",
+      "page_label": "010.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-02-28/010.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-02-28/010.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-03-14",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-03-14/001.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-03-14/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-04-18",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-04-18/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-04-18/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-04-18",
+      "page_label": "004.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-04-18/004.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-04-18/004.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-04-18",
+      "page_label": "005.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-04-18/005.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-04-18/005.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-05-02",
+      "page_label": "009.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-05-02/009.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-05-02/009.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-05-16",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-05-16/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-05-16/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-05-16",
+      "page_label": "006.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-05-16/006.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-05-16/006.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2001-06-06",
+      "page_label": "014.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2001-06-06/014.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-06-06/014.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2004-05-05",
+      "page_label": "011.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2004-05-05/011.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2004-05-05/011.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-01-19",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-01-19/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-01-19/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-01-19",
+      "page_label": "004.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-01-19/004.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-01-19/004.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-02-09",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-02-09/001.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-02-09/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-02-09",
+      "page_label": "006.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-02-09/006.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-02-09/006.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-02-09",
+      "page_label": "007.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-02-09/007.jpg",
+      "n": 4,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-02-09/007.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-02-23",
+      "page_label": "001.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-02-23/001.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-02-23/001.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-02-23",
+      "page_label": "006.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-02-23/006.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-02-23/006.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-02-23",
+      "page_label": "007.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-02-23/007.jpg",
+      "n": 4,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-02-23/007.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-02-23",
+      "page_label": "008.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-02-23/008.jpg",
+      "n": 4,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-02-23/008.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-02-23",
+      "page_label": "009.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-02-23/009.jpg",
+      "n": 3,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-02-23/009.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-04-13",
+      "page_label": "006.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-04-13/006.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-04-13/006.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-05-25",
+      "page_label": "015.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-05-25/015.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-05-25/015.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-05-25",
+      "page_label": "017.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-05-25/017.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-05-25/017.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-06-15",
+      "page_label": "013.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-06-15/013.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-06-15/013.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-06-22",
+      "page_label": "013.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-06-22/013.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-06-22/013.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "checkered-flag-racing-news",
+      "issue_date": "2005-06-22",
+      "page_label": "014.jpg",
+      "storage_path": "newspapers/checkered-flag-racing-news/2005-06-22/014.jpg",
+      "n": 2,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2005-06-22/014.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "midwest-racing-news",
+      "issue_date": "2001-06-14",
+      "page_label": "003.jpg",
+      "storage_path": "newspapers/midwest-racing-news/2001-06-14/003.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/2001-06-14/003.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "midwest-racing-news",
+      "issue_date": "2003-09-11",
+      "page_label": "018.jpg",
+      "storage_path": "newspapers/midwest-racing-news/2003-09-11/018.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/2003-09-11/018.jpg",
+      "review_status": "pending_visual_verification"
+    },
+    {
+      "publication_code": "midwest-racing-news",
+      "issue_date": "2003-09-25",
+      "page_label": "023.jpg",
+      "storage_path": "newspapers/midwest-racing-news/2003-09-25/023.jpg",
+      "n": 1,
+      "scan_url": "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/2003-09-25/023.jpg",
+      "review_status": "pending_visual_verification"
+    }
+  ]
+}
