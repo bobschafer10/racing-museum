@@ -35,6 +35,11 @@ type CareerHeadlineRow = {
   accomplishment_type: string
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  return { alternates: { canonical: '/drivers/' + encodeURIComponent(slug) } }
+}
+
 export const revalidate = 43200
 
 const COVERAGE_STATES = new Set(['WI', 'MN', 'MI', 'IL'])

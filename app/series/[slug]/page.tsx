@@ -8,6 +8,11 @@ import styles from './series-profile.module.css'
 const SUPABASE_PHOTO_BASE =
   'https://szvkleurojiwqkkztxtr.supabase.co/storage/v1/object/public/media/photos/master'
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  return { alternates: { canonical: '/series/' + encodeURIComponent(slug === 'mid-american-stock-car-series' ? 'mid-american-racing-series' : slug) } }
+}
+
 export const revalidate = 43200
 
 type TrackRef = {

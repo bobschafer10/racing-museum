@@ -6,6 +6,11 @@ import { getRacePrograms } from "@/lib/race-programs"
 import TrackLogo from "./TrackLogo"
 import styles from "./track-profile.module.css"
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  return { alternates: { canonical: '/tracks/' + encodeURIComponent(slug) } }
+}
+
 function getPhotoUrl(photo: any) {
   if (!photo?.file_name) return ""
 

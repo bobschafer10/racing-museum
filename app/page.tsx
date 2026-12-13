@@ -6,6 +6,8 @@ import searchStyles from './homeSearchFix.module.css'
 import roomStyles from './featuredRoomEntrance.module.css'
 import { getPhotoUrl } from '@/lib/photos'
 
+export const metadata = { alternates: { canonical: "https://www.uppermidwestautoracingmuseum.org/" } }
+
 export const revalidate = 43200
 
 type FeaturedRoom = {

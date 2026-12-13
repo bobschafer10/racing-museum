@@ -30,8 +30,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.uppermidwestautoracingmuseum.org"),
   title: "Upper Midwest Auto Racing Museum",
-  description: "Historic racing archive",
+  description: "Explore Upper Midwest auto racing history: drivers, tracks, feature results, championships, point standings, photographs and historic racing newspapers.",
 };
 
 export const viewport: Viewport = {
