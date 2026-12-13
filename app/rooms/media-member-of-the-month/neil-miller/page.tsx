@@ -152,6 +152,7 @@ export default async function NeilMillerRoom() {
           ['1993', 'Western Wisconsin racing', 'A major concentration of the museum’s existing credited photographs is dated 1993.'],
           ['1995–1996', 'Photo Finishes in the racing press', 'Surviving CFRN issues preserve repeated photography credits, including his business name.'],
           ['2001–2005', 'Beyond the Midwest', 'Newspaper credits document his Florida Speedweeks and East Bay Raceway coverage.'],
+          ['2008–2014', 'Published online', 'Dirt on Dirt credits photographs to neilericmiller.com, and a June 2014 Lincoln Speedway report credits Photo Finishes and Neil Eric Miller.'],
           ['2018', 'Remembering Neil', 'Neil passes away on September 11, aged 47.'],
         ].map(([date,title,description]) => <article key={date}><span>{date}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div>
       </section>
@@ -203,6 +204,11 @@ export default async function NeilMillerRoom() {
         <aside className={styles.sources}><h3>Original sources &amp; collections</h3>
           <a href={OBITUARY} target="_blank" rel="noreferrer"><strong>Neil Miller — obituary</strong><small>Skinner Funeral Homes · September 2018</small><span>Biographical details, family and racing photography career.</span></a>
           <Link href="/photographers/neil-miller"><strong>Neil Miller photo collection</strong><small>Upper Midwest Auto Racing Museum</small><span>Existing photo records and attribution.</span></Link>
+          <a href="https://web.archive.org/web/20120118081247/http://www.neilericmiller.com/" target="_blank" rel="noreferrer"><strong>NeilEricMiller.com — archived website</strong><small>Wayback Machine · January 18, 2012</small><span>Archived website reference supplied for the exhibit; capture contents have not yet been independently inspected.</span></a>
+          <a href="https://www.dirtondirt.com/South_1357.html" target="_blank" rel="noreferrer"><strong>Joel Cryderman at Cedar Lake</strong><small>Dirt on Dirt · September 29, 2008</small><span>Published photograph credited to neilericmiller.com.</span></a>
+          <a href="https://www.dirtondirt.com/story_1390.html" target="_blank" rel="noreferrer"><strong>Viking Fall Classic</strong><small>Dirt on Dirt · October 5, 2008</small><span>Zach Johnson and Don Shaw racing photograph credited to neilericmiller.com.</span></a>
+          <a href="https://www.dirtondirt.com/blog.php?cat=7&amp;month=02&amp;year=2012" target="_blank" rel="noreferrer"><strong>East Bay Speedweeks, 2012</strong><small>Dirt on Dirt · February 19, 2012</small><span>Published Steve Francis photograph credited to neilericmiller.com.</span></a>
+          <a href="https://reddirtclay.wordpress.com/2014/06/" target="_blank" rel="noreferrer"><strong>Brady Smith at Lincoln Speedway</strong><small>Red Dirt Clay · June 30, 2014</small><span>Photo credit explicitly identifies Photo Finishes and Neil Eric Miller.</span></a>
           <a href="#racing-press"><strong>MRN / CFRN newspaper credit index</strong><small>Original archive scans · OCR audit</small><span>Printed credits and source-page references.</span></a>
         </aside>
       </section>
