@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { getPhotoUrl } from '@/lib/photos'
@@ -81,6 +83,7 @@ function uniqueDrivers(photos: PhotoRecord[], limit: number) {
 }
 
 export default async function NeilMillerRoom() {
+  const hasPortrait = existsSync(join(process.cwd(), 'public/exhibits/neil-miller/neil-miller.webp'))
   const { data, error } = await supabase.from('photos')
     .select('photo_id,file_name,track_slug,driver_slug,photographer_slug,credit_type,year,needs_review')
     .eq('photographer_slug', 'neil-miller').order('photo_id', { ascending: true }).limit(1000)
@@ -113,13 +116,17 @@ export default async function NeilMillerRoom() {
           <p className={styles.heroNames}>1971–2018 · Rice Lake, Wisconsin</p>
           <p className={styles.heroLead}>Remembering the man behind the camera. From his hometown dirt track to Florida Speedweeks, his photography preserved the people, cars and moments of short-track racing.</p>
           <div className={styles.heroLinks}><a href="#the-story">Enter Room 003 →</a><a href="#racing-press">Explore the original racing press →</a></div>
-          <p className={styles.heroOriginalLabel}>Original museum racing photography. Portrait of Neil pending; no substitute or reconstructed image is used.</p>
+          <p className={styles.heroOriginalLabel}>Original museum racing photography. {hasPortrait ? 'Portrait supplied for the exhibit; no reconstructed image is used.' : 'Portrait of Neil pending; no substitute or reconstructed image is used.'}</p>
         </div>
         <div className={styles.heroArchive}>
           <div className={styles.heroArchiveHeading}><span>FROM THE MUSEUM ARCHIVE</span><strong>THROUGH HIS LENS</strong></div>
+          {hasPortrait && <figure className={styles.heroPortraitCard} style={{margin:0,alignSelf:'center',maxWidth:300,width:'100%'}}>
+            <img src="/exhibits/neil-miller/neil-miller.webp" alt="Portrait supplied for the Neil Miller exhibit" width={384} height={548} style={{display:'block',width:'100%',height:'auto'}} />
+            <figcaption className={styles.heroPortraitCaption}><strong>Neil Eric Miller</strong><small>Portrait supplied for Room 003 · date and original credit to be confirmed</small></figcaption>
+          </figure>}
           <div className={styles.heroPortraitRow}>{hero.map(photo => <PhotoCard key={photo.photo_id} photo={photo} eager />)}</div>
-          <div className={styles.columnContext}><strong>Neil Eric Miller</strong><p>May 21, 1971 – September 11, 2018. The portrait for this exhibit is being sourced from people who knew him.</p></div>
-          <p className={styles.heroSourceNote}>These images depict racing credited to Neil, not Neil himself.</p>
+          <div className={styles.columnContext}><strong>Neil Eric Miller</strong><p>May 21, 1971 – September 11, 2018. {hasPortrait ? 'Portrait supplied for this exhibit.' : 'The portrait for this exhibit is being sourced from people who knew him.'}</p></div>
+          <p className={styles.heroSourceNote}>The racing photographs depict racing credited to Neil, not Neil himself.</p>
         </div>
       </div>
     </header>
@@ -212,7 +219,7 @@ export default async function NeilMillerRoom() {
           <a href="#racing-press"><strong>MRN / CFRN newspaper credit index</strong><small>Original archive scans · OCR audit</small><span>Printed credits and source-page references.</span></a>
         </aside>
       </section>
-      <section className={styles.researchNote}><span className={styles.sectionKicker}>Exhibit development</span><h2>Room 003 is taking shape.</h2><p>A suitable original portrait is pending. Newspaper images require visual verification, cropping, identity review and deduplication before they can be added to the standalone photographic collection.</p><div className={styles.researchActions}><Link href="/rooms">Return to the museum rooms →</Link></div></section>
+      <section className={styles.researchNote}><span className={styles.sectionKicker}>Exhibit development</span><h2>Room 003 is taking shape.</h2><p>{hasPortrait ? 'Portrait source and display permission to be confirmed. ' : 'A suitable original portrait is pending. '}Newspaper images require visual verification, cropping, identity review and deduplication before they can be added to the standalone photographic collection.</p><div className={styles.researchActions}><Link href="/rooms">Return to the museum rooms →</Link></div></section>
     </div>
   </main>
 }
