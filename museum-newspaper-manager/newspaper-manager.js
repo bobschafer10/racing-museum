@@ -22,6 +22,9 @@ const { createClient } = require('@supabase/supabase-js');
 const args = process.argv.slice(2);
 const DRY_RUN = args.includes('--dry-run');
 const FORCE_OCR = args.includes('--ocr');
+const STAGE = args.includes('--stage');
+const staged = [];
+const seen = new Set();
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
@@ -120,7 +123,9 @@ function parsePageFile(file) {
 async function listIssueFolders(batchPath) {
   await fs.mkdir(batchPath, { recursive: true });
   const entries = await fs.readdir(batchPath, { withFileTypes: true });
-  return entries.filter(e => e.isDirectory()).map(e => e.name).slice(0, MAX_FOLDERS);
+  const folders = entries.filter(e => e.isDirectory()).map(e => e.name).sort();
+  if (STAGE && folders.length > MAX_FOLDERS) throw new Error(`Found ${folders.length} folders, limit ${MAX_FOLDERS}; split batch or increase limit deliberately`);
+  return folders.slice(0, MAX_FOLDERS);
 }
 async function getImageFiles(folderPath) {
   const entries = await fs.readdir(folderPath, { withFileTypes: true });
@@ -296,14 +301,14 @@ function publicUrl(storagePath) {
 }
 async function uploadBuffer(supabase, storagePath, buffer, contentType) {
   if (DRY_RUN) return 'would_upload';
-  const { error } = await supabase.storage.from(BUCKET).upload(storagePath, buffer, { contentType, upsert: true });
+  const { error } = await supabase.storage.from(BUCKET).upload(storagePath, buffer, { contentType, upsert: !STAGE });
   if (error) throw error;
   return 'uploaded';
 }
 async function uploadFile(supabase, storagePath, localPath, contentType) {
   if (DRY_RUN) return 'would_upload';
   const buffer = await fs.readFile(localPath);
-  const { error } = await supabase.storage.from(BUCKET).upload(storagePath, buffer, { contentType, upsert: true });
+  const { error } = await supabase.storage.from(BUCKET).upload(storagePath, buffer, { contentType, upsert: !STAGE });
   if (error) throw error;
   return 'uploaded';
 }
@@ -321,6 +326,20 @@ async function processFolder(supabase, batchPath, folderName, manifest, reportRo
   const year = Number(meta.issueDate.slice(0,4));
   const storageBase = `${ROOT}/${meta.publicationSlug}/${issueSlug}`;
   const images = await getImageFiles(folderPath);
+  if (STAGE) {
+    if (!['checkered-flag-racing-news','midwest-racing-news'].includes(meta.publicationSlug)) throw new Error('Verified stage supports CFRN and MRN');
+    const date = new Date(meta.issueDate + 'T00:00:00Z');
+    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0,10) !== meta.issueDate) throw new Error('Invalid issue date');
+    if (seen.has(storageBase)) throw new Error('Duplicate issue folder in batch');
+    seen.add(storageBase);
+    const raw = (await fs.readdir(folderPath, {withFileTypes:true})).filter(e => e.isFile() && /\.(jpg|jpeg|png|webp)$/i.test(e.name));
+    if (raw.length !== images.length || images.some((im,i) => !/^\d+\.jpe?g$/i.test(im.name) || im.parsed.start !== i+1 || im.parsed.end !== i+1)) throw new Error('Expected unique consecutive numbered JPG pages beginning at 1');
+    if (images.length > 200) throw new Error('Issue exceeds 200 page limit');
+    if (manifest.some(x=>x.publicationSlug===meta.publicationSlug && x.slug===issueSlug)) throw new Error('Issue already present in local archive manifest; review separately');
+    const { data, error } = await supabase.storage.from(BUCKET).list(storageBase,{limit:1});
+    if (error) throw error;
+    if (data.length) throw new Error('Issue already exists or is partially staged in Supabase; do not overwrite. Review existing issue.');
+  }
   if (!images.length) throw new Error('No image files found');
 
   const uploadedImageUrls = [];
@@ -417,10 +436,11 @@ async function processFolder(supabase, batchPath, folderName, manifest, reportRo
     await uploadBuffer(supabase, thumbPath, thumb, 'image/jpeg'); console.log(`  UPLOADED: ${thumbPath}`);
     await uploadBuffer(supabase, jsonPath, Buffer.from(JSON.stringify(newspaperJson, null, 2)), 'application/json'); console.log(`  UPLOADED: ${jsonPath}`);
     await uploadBuffer(supabase, ocrPath, Buffer.from(ocr.text || ''), 'text/plain; charset=utf-8'); console.log(`  UPLOADED: ${ocrPath}`);
-    const action = upsertManifest(manifest, manifestEntry);
+    const action = STAGE ? 'staged (not published)' : upsertManifest(manifest, manifestEntry);
     console.log(`  MANIFEST: ${action} ${meta.publicationSlug}/${issueSlug}`);
   }
 
+  if (STAGE) staged.push({publication:meta.publicationSlug,date:issueSlug,pages:images.length});
   console.log(`OK: ${folderName} | publication=${meta.publicationSlug} | issue=${meta.issueDate} | jpg=${images.length} | json=generated_ordered | covers=front/back/thumbnail | ocr=${OCR_ENABLED ? 'summary' : 'off'} | manifest=${DRY_RUN ? 'would_update' : 'updated'}`);
   console.log(`  WARNING: Folder name normalized to ${meta.publicationSlug}/${issueSlug}`);
   console.log(`  SUMMARY: ${summary}`);
@@ -445,13 +465,14 @@ async function main() {
   console.log(`Bucket: ${BUCKET}`);
   console.log(`Root folder: ${ROOT}`);
   console.log(`Manifest: ${MANIFEST_PATH}`);
-  console.log(DRY_RUN ? 'DRY RUN: no files will be uploaded and manifest will not be changed.' : 'LIVE UPLOAD: files will be uploaded and manifest will be changed.');
+  console.log(DRY_RUN ? 'DRY RUN: no files will be uploaded and manifest will not be changed.' : 'LIVE UPLOAD: files will be uploaded (verified stage leaves manifest unchanged).');
   console.log('');
 
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     console.error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in .env file.');
     process.exit(1);
   }
+  if (STAGE && (SUPABASE_URL.replace(/\/$/,'') !== 'https://szvkleurojiwqkkztxtr.supabase.co' || BUCKET !== 'media' || ROOT !== 'newspapers')) throw new Error('Verified stage must use museum production media/newspapers storage');
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const batchPath = path.resolve(process.cwd(), BATCH_FOLDER);
   const folders = await listIssueFolders(batchPath);
@@ -459,7 +480,8 @@ async function main() {
     console.log(`No newspaper folders found in: ${batchPath}`);
     return;
   }
-  const manifest = await safeReadJson(MANIFEST_PATH, []);
+  const manifest = STAGE ? JSON.parse(await fs.readFile(MANIFEST_PATH,'utf8')) : await safeReadJson(MANIFEST_PATH, []);
+  if (!Array.isArray(manifest)) throw new Error('Archive manifest is not an array');
   const reportRows = [];
   let ok = 0, errors = 0, files = 0, manifestUpdates = 0;
   for (const folder of folders) {
@@ -472,8 +494,12 @@ async function main() {
       reportRows.push({ folder, file: '', storagePath: '', status: `ERROR: ${err.message}` });
     }
   }
-  if (!DRY_RUN && ok > 0) {
+  if (!STAGE && !DRY_RUN && ok > 0) {
     await writeJson(MANIFEST_PATH, manifest);
+  }
+  if (STAGE) {
+    console.log('Batch specifications (one per publication; use only successfully staged issues):');
+    for (const pub of [...new Set(staged.map(x=>x.publication))]) console.log(pub + ': ' + staged.filter(x=>x.publication===pub).map(x=>`${x.date}:${x.pages}`).join(','));
   }
   const report = await writeReport(reportRows);
   console.log('');
@@ -484,5 +510,6 @@ async function main() {
   console.log(`Manifest entries ${DRY_RUN ? 'would add/update' : 'added/updated'}: ${manifestUpdates}`);
   console.log(`Review report created:`);
   console.log(report);
+  if (errors) process.exitCode = 1;
 }
 main().catch(err => { console.error(err); process.exit(1); });
