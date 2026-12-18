@@ -1,0 +1,76 @@
+name: Finalize staged newspaper batch
+on:
+  workflow_dispatch:
+    inputs:
+      publication:
+        description: Publication
+        required: true
+        type: choice
+        options:
+          - checkered-flag-racing-news
+          - midwest-racing-news
+      issues:
+        description: 'Expected issue pages, e.g. YYYY-MM-DD:24,YYYY-MM-DD:32'
+        required: true
+        type: string
+      execute:
+        description: 'Copy, OCR and publish (unchecked = read-only preflight)'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: newspapers-r2-verified-migration
+  cancel-in-progress: false
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-eng
+          python -m pip install 'boto3>=1.35,<2' 'requests>=2.32,<3'
+          python -m unittest discover -s tests -p test_finalize_newspaper_batch.py
+      - name: Verify batch; optionally copy and OCR
+        env:
+          PUBLICATION: ${{ inputs.publication }}
+          ISSUE_SPEC: ${{ inputs.issues }}
+          EXECUTE: ${{ inputs.execute }}
+          SUPABASE_URL: ${{ secrets.MIGRATION_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.MIGRATION_SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ENDPOINT: ${{ secrets.MIGRATION_R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.MIGRATION_R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.MIGRATION_R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$EXECUTE" = true ]; then
+            test "$GITHUB_REF" = refs/heads/main
+            args+=(--execute)
+          fi
+          python -u scripts/finalize_newspaper_batch.py --publication "$PUBLICATION" --issues "$ISSUE_SPEC" "${args[@]}"
+      - name: Publish verified manifest on main
+        if: ${{ success() && inputs.execute && github.ref == 'refs/heads/main' }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/newspapers-manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish verified newspaper batch'
+          git push origin HEAD:main
+      - name: Preserve complete verification and OCR report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newspaper-ingestion-${{ github.run_id }}
+          path: newspaper-ingestion-reports/
+          retention-days: 90
+          if-no-files-found: warn
