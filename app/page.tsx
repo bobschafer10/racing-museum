@@ -23,16 +23,16 @@ type FeaturedRoom = {
 }
 
 const FEATURED_ROOM: FeaturedRoom = {
-  roomNumber: '002',
+  roomNumber: '003',
   category: 'Media Member of the Month',
-  title: 'The Vercauteren Brothers',
+  title: 'Neil Miller',
   description:
-    "Meet Gary and Pete Vercauteren, whose newspapers, photographs, racing coverage and promotion helped preserve generations of Upper Midwest racing. Explore their original Midwest Racing News columns, family history and the Mid-American legacy.",
-  roomHref: '/rooms/media-member-of-the-month/vercauteren-brothers',
-  queueHref: '/photos?photographer=pete-vercauteren&driver=unknown-driver',
-  portrait: '/exhibits/vercauteren-brothers/gary-vercauteren.webp',
-  racePhoto: '/exhibits/vercauteren-brothers/pete-vercauteren.webp',
-  periodProfile: '/exhibits/vercauteren-brothers/gary-interviews-dave-watson.webp',
+    "Remember Neil Eric Miller (1971–2018), the nationally recognized Rice Lake racing photographer behind Photo Finishes. Explore his racing photographs, original newspaper credits and the story of a career that stretched from Wisconsin to Florida Speedweeks.",
+  roomHref: '/rooms/media-member-of-the-month/neil-miller',
+  queueHref: '/photos?photographer=neil-miller&driver=unknown-driver',
+  portrait: '/exhibits/neil-miller/neil-miller.webp',
+  racePhoto: getPhotoUrl('photos/master/rice-lake-speedway/1993/rice-lake-speedway_1993_duane-mahder_neil-miller_photo_001.jpg'),
+  periodProfile: 'https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-02-07/003.jpg',
 }
 
 function FeaturedRoomEntrance({ room }: { room: FeaturedRoom }) {
@@ -56,7 +56,7 @@ function FeaturedRoomEntrance({ room }: { room: FeaturedRoom }) {
         </div>
 
         <div className={roomStyles.collage} aria-hidden="true">
-          <img src={room.portrait} alt="" className={roomStyles.mainPortrait} />
+          <img src={room.portrait} alt="" className={roomStyles.mainPortrait} style={{filter:"grayscale(1) contrast(1.04) brightness(.82)",objectPosition:"center 20%"}} />
           <img src={room.racePhoto} alt="" className={roomStyles.raceInset} />
           <img src={room.periodProfile} alt="" className={roomStyles.clippingInset} />
         </div>
@@ -66,7 +66,7 @@ function FeaturedRoomEntrance({ room }: { room: FeaturedRoom }) {
           <div className={roomStyles.galleryGlow} aria-hidden="true" />
           <Link href={room.roomHref} className={roomStyles.doorLink} aria-label={`Enter Room ${room.roomNumber}: ${room.title}`}>
             <div className={roomStyles.plaque}>{room.category}<br />{room.title}</div>
-            <img src={room.racePhoto} alt={room.title + ' museum portrait'} className={roomStyles.doorPortrait} />
+            <img src={room.portrait} alt={room.title + ' museum portrait'} className={roomStyles.doorPortrait} style={{filter:"grayscale(1)",objectPosition:"center 25%"}} />
             <div className={roomStyles.roomNumber}>ROOM {room.roomNumber}</div>
           </Link>
         </div>
