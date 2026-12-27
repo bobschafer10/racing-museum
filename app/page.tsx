@@ -16,23 +16,27 @@ type FeaturedRoom = {
   title: string
   description: string
   roomHref: string
-  queueHref: string
-  portrait: string
+  mainPhoto: string
   racePhoto: string
   periodProfile: string
+  doorPhoto: string
+  doorPhotoAlt: string
+  doorPlaque: string
 }
 
 const FEATURED_ROOM: FeaturedRoom = {
-  roomNumber: '003',
-  category: 'Media Member of the Month',
-  title: 'Neil Miller',
+  roomNumber: '004',
+  category: '1999–2005',
+  title: 'MARS Late Model Series',
   description:
-    "Remember Neil Eric Miller (1971–2018), the nationally recognized Rice Lake racing photographer behind Photo Finishes. Explore his racing photographs, original newspaper credits and the story of a career that stretched from Wisconsin to Florida Speedweeks.",
-  roomHref: '/rooms/media-member-of-the-month/neil-miller',
-  queueHref: '/photos?photographer=neil-miller&driver=unknown-driver',
-  portrait: '/exhibits/neil-miller/neil-miller.webp',
-  racePhoto: getPhotoUrl('photos/master/rice-lake-speedway/1993/rice-lake-speedway_1993_duane-mahder_neil-miller_photo_001.jpg'),
-  periodProfile: 'https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/2001-02-07/003.jpg',
+    "Gary Vercauteren's Midwest All-Star Racing Series opened a new touring stage for local asphalt late model racers. Explore seven seasons, four champions, period photographs, race results and the original Midwest Racing News and Checkered Flag Racing News coverage.",
+  roomHref: '/rooms/mars-late-model-series',
+  mainPhoto: '/rooms/mars/rockford-speedway-2001-steve-rubeck.webp',
+  racePhoto: '/rooms/mars/wisconsin-international-raceway-circa-2000-sillars-weinkauf.webp',
+  periodProfile: 'https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/1999-04-08/006.jpg',
+  doorPhoto: getPhotoUrl('photos/master/wisconsin-international-raceway/2003/wisconsin-international-raceway_2003_jeff-vanoudenhoven_corey-juelich_photo_112.jpg'),
+  doorPhotoAlt: 'Jeff Van Oudenhoven’s MARS late model at Wisconsin International Raceway in 2003',
+  doorPlaque: 'Midwest All-Star Racing Series',
 }
 
 function FeaturedRoomEntrance({ room }: { room: FeaturedRoom }) {
@@ -47,17 +51,17 @@ function FeaturedRoomEntrance({ room }: { room: FeaturedRoom }) {
 
           <div className={roomStyles.actions}>
             <Link href={room.roomHref} className={roomStyles.primary}>
-              Enter the {room.title} Room →
+              Enter Room {room.roomNumber} →
             </Link>
-            <Link href={room.queueHref} className={roomStyles.secondary}>
-              Open Unidentified Driver Queue
+            <Link href="/rooms" className={roomStyles.secondary}>
+              Explore All Museum Rooms
             </Link>
           </div>
         </div>
 
         <div className={roomStyles.collage} aria-hidden="true">
-          <img src={room.portrait} alt="" className={roomStyles.mainPortrait} style={{filter:"grayscale(1) contrast(1.04) brightness(.82)",objectPosition:"center 20%"}} />
-          <img src={room.racePhoto} alt="" className={roomStyles.raceInset} />
+          <img src={room.mainPhoto} alt="" className={roomStyles.mainPortrait} style={{filter:"saturate(.8) contrast(1.04) brightness(.82)",objectPosition:"61% center"}} />
+          <img src={room.racePhoto} alt="" className={roomStyles.raceInset} style={{filter:"saturate(.85) contrast(1.02)",objectPosition:"center",objectFit:"contain",background:"#201b16",width:"55%"}} />
           <img src={room.periodProfile} alt="" className={roomStyles.clippingInset} />
         </div>
 
@@ -65,8 +69,8 @@ function FeaturedRoomEntrance({ room }: { room: FeaturedRoom }) {
           <span className={roomStyles.nowOpen}>Now Open</span>
           <div className={roomStyles.galleryGlow} aria-hidden="true" />
           <Link href={room.roomHref} className={roomStyles.doorLink} aria-label={`Enter Room ${room.roomNumber}: ${room.title}`}>
-            <div className={roomStyles.plaque}>{room.category}<br />{room.title}</div>
-            <img src={room.portrait} alt={room.title + ' museum portrait'} className={roomStyles.doorPortrait} style={{filter:"grayscale(1)",objectPosition:"center 25%"}} />
+            <div className={roomStyles.plaque}>{room.doorPlaque}<br />{room.category}</div>
+            <img src={room.doorPhoto} alt={room.doorPhotoAlt} className={roomStyles.doorPortrait} style={{filter:"saturate(.9)",objectPosition:"center",objectFit:"contain",aspectRatio:"4 / 3",width:"90%",background:"#181711"}} />
             <div className={roomStyles.roomNumber}>ROOM {room.roomNumber}</div>
           </Link>
         </div>
