@@ -419,7 +419,7 @@ export default async function MarsRoom() {
         <figcaption>Jeff Van Oudenhoven · Wisconsin International Raceway · 2003<br/>Photo: Corey Juelich, museum collection</figcaption>
       </figure>
     </header>
-    <nav className={styles.nav} aria-label="Room 004 sections"><a href="#the-story">Origins</a><a href="#the-vision">Gary’s vision</a><a href="#champions">Champions</a><a href="#the-circuit">The circuit</a><a href="#the-press">Racing press</a><a href="#official-archive">Official archive</a><a href="#legacy">Legacy</a></nav>
+    <nav className={styles.nav} aria-label="Room 004 sections"><a href="#the-story">Origins</a><a href="#the-vision">Gary’s vision</a><a href="#photographs">Photographs</a><a href="#champions">Champions</a><a href="#the-circuit">The circuit</a><a href="#the-press">Racing press</a><a href="#official-archive">Official archive</a><a href="#legacy">Legacy</a></nav>
     <div className={styles.content}>
       <div className={styles.stats}>
         <div><strong>7</strong><span>Seasons · 1999–2005</span></div>
@@ -444,6 +444,19 @@ export default async function MarsRoom() {
           <p>At Golden Sands on August 1, 1999, Gary rented the facility himself for the All-Star 100. The newspaper recorded a strong turnout and an exciting finish as Wayne Breitenfeldt came from 19th to win. The event illustrates how the promoter’s idea worked in practice.</p>
           <Link href={SERIES+'/1999/7'}>Read the recovered Golden Sands feature results →</Link>
         </div><SourceCard story={archive.curated[6]}/></div>
+      </section>
+      <section id="photographs" className={styles.section}>
+        <p className={styles.kicker}>From the MARS years</p><h2>In the pits and on the track</h2>
+        <div className={styles.photoGallery}>
+          <figure>
+            <a href="/rooms/mars/rockford-speedway-2001-steve-rubeck.webp" target="_blank" rel="noopener noreferrer"><img src="/rooms/mars/rockford-speedway-2001-steve-rubeck.webp" width={1820} height={1120} loading="lazy" alt="Steve Rubeck’s black and pink number 61 MARS late model in the Rockford Speedway pit area" /></a>
+            <figcaption><h3>Steve Rubeck · #61</h3><p>Rockford Speedway, Illinois · 2001</p><small>Shared by Keith Vercauteren. Original photographer not identified.</small><Link href={SERIES+'/2001'}>Explore the 2001 season →</Link></figcaption>
+          </figure>
+          <figure>
+            <a href="/rooms/mars/wisconsin-international-raceway-circa-2000-sillars-weinkauf.webp" target="_blank" rel="noopener noreferrer"><img src="/rooms/mars/wisconsin-international-raceway-circa-2000-sillars-weinkauf.webp" width={1398} height={840} loading="lazy" alt="Clint Sillars in the red number 2 and Chris Weinkauf in the dark number 75 race side by side at Wisconsin International Raceway" /></a>
+            <figcaption><h3>Clint Sillars · #2 &amp; Chris Weinkauf · #75</h3><p>Wisconsin International Raceway, Kaukauna · circa 2000</p><small>Photo by Ken Koppa. Shared by Keith Vercauteren.</small><Link href={SERIES+'/2000'}>Explore the 2000 season →</Link></figcaption>
+          </figure>
+        </div>
       </section>
       <section id="champions" className={styles.section}>
         <p className={styles.kicker}>The championship roll</p><h2>Seven seasons, four champions</h2>
