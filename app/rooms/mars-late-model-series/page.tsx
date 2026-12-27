@@ -149,37 +149,37 @@ const OFFICIAL_INDEX = [
     "url": "https://web.archive.org/web/20020105191225/http://www.racingmidwest.com/results/mars/4.28.01.htm",
     "file": "4.28.01.htm",
     "capture": "2002-01-05",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020105144143/http://www.racingmidwest.com/results/mars/408.htm",
     "file": "408.htm",
     "capture": "2002-01-05",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020105145509/http://www.racingmidwest.com/results/mars/5.25.01.htm",
     "file": "5.25.01.htm",
     "capture": "2002-01-05",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020224002455/http://www.racingmidwest.com/results/mars/6.16.01.htm",
     "file": "6.16.01.htm",
     "capture": "2002-02-24",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020105203108/http://www.racingmidwest.com/results/mars/6.23.01.htm",
     "file": "6.23.01.htm",
     "capture": "2002-01-05",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020106110517/http://www.racingmidwest.com/results/mars/6.26.01.htm",
     "file": "6.26.01.htm",
     "capture": "2002-01-06",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020106110204/http://www.racingmidwest.com/results/mars/6.30.01.htm",
@@ -191,67 +191,67 @@ const OFFICIAL_INDEX = [
     "url": "https://web.archive.org/web/20020108031627/http://www.racingmidwest.com/results/mars/7.03.01.htm",
     "file": "7.03.01.htm",
     "capture": "2002-01-08",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020225193002/http://www.racingmidwest.com/results/mars/Bluerace_results.html",
     "file": "Bluerace_results.html",
     "capture": "2002-02-25",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020106073006/http://www.racingmidwest.com/results/mars/mars7-14-01.html",
     "file": "mars7-14-01.html",
     "capture": "2002-01-06",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20021011152533/http://www.racingmidwest.com/results/mars/mars_141_results.html",
     "file": "mars_141_results.html",
     "capture": "2002-10-11",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020611010422/http://www.racingmidwest.com/results/mars/mars_141rain_pr.html",
     "file": "mars_141rain_pr.html",
     "capture": "2002-06-11",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20021221110848/http://www.racingmidwest.com/results/mars/mars_blue_results8-18-02.html",
     "file": "mars_blue_results8-18-02.html",
     "capture": "2002-12-21",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20021211063250/http://www.racingmidwest.com/results/mars/mars_i94results.html",
     "file": "mars_i94results.html",
     "capture": "2002-12-11",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020610214118/http://www.racingmidwest.com/results/mars/mars_mis_results5-10-02.html",
     "file": "mars_mis_results5-10-02.html",
     "capture": "2002-06-10",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020803224640/http://www.racingmidwest.com/results/mars/mars_results4-21-02.html",
     "file": "mars_results4-21-02.html",
     "capture": "2002-08-03",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020803225214/http://www.racingmidwest.com/results/mars/mars_results6-15-02.html",
     "file": "mars_results6-15-02.html",
     "capture": "2002-08-03",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020803230232/http://www.racingmidwest.com/results/mars/mars_results6-22-02.html",
     "file": "mars_results6-22-02.html",
     "capture": "2002-08-03",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20021221100836/http://www.racingmidwest.com/results/mars/mars_results7-27-02.html",
@@ -269,19 +269,19 @@ const OFFICIAL_INDEX = [
     "url": "https://web.archive.org/web/20020804003829/http://www.racingmidwest.com/results/mars/mars_results_6-8-02.html",
     "file": "mars_results_6-8-02.html",
     "capture": "2002-08-04",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20021009192054/http://www.racingmidwest.com/results/mars/mars_results_8-31-02.html",
     "file": "mars_results_8-31-02.html",
     "capture": "2002-10-09",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20020106072924/http://www.racingmidwest.com/results/mars/mars_rkfrd_results.html",
     "file": "mars_rkfrd_results.html",
     "capture": "2002-01-06",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "url": "https://web.archive.org/web/20021221101807/http://www.racingmidwest.com/results/mars/marswhite_results7-20-02.html",
