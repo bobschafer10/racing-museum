@@ -86,3 +86,84 @@
 .photoGallery small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
 .photoGallery figcaption>a{display:inline-block;font-size:13px;font-weight:700;margin-top:12px}
 @media(max-width:700px){.photoGallery{grid-template-columns:1fr}}
+
+/* Room 004: authentic pages from the museum's newspaper collection.
+   Decorative layers only; full-size source scans and all links remain intact. */
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background-image:url("https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1998-04-15/002.jpg");
+  background-repeat:no-repeat;
+  background-size:clamp(650px,75vw,1050px) auto;
+  background-position:left 25%;
+  filter:grayscale(1) invert(1);
+  mix-blend-mode:screen;
+  opacity:.22;
+  mask-image:radial-gradient(ellipse at 26% 44%,#000 12%,rgba(0,0,0,.72) 40%,transparent 77%);
+}
+.section{
+  position:relative;
+  isolation:isolate;
+}
+.section::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-size:clamp(480px,72%,850px) auto;
+  background-position:right 26%;
+  filter:grayscale(1) sepia(.3);
+  mix-blend-mode:multiply;
+  opacity:.16;
+  mask-image:radial-gradient(ellipse at 77% 35%,#000 10%,rgba(0,0,0,.78) 36%,transparent 82%);
+}
+.section[id="the-story"]::before{
+  background-image:url("https://newspapers.uppermidwestautoracingmuseum.org/newspapers/checkered-flag-racing-news/1998-04-15/002.jpg");
+  background-position:right 18%;
+}
+.section[id="the-vision"]::before{
+  background-image:url("https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/1999-04-08/006.jpg");
+  background-position:left 36%;
+  mask-image:radial-gradient(ellipse at 28% 32%,#000 5%,rgba(0,0,0,.68) 35%,transparent 78%);
+}
+.section[id="photographs"]::before{
+  background-image:url("https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/1999-08-05/014.jpg");
+  background-position:center top;
+  mask-image:radial-gradient(ellipse at 50% 8%,#000 15%,rgba(0,0,0,.65) 35%,transparent 78%);
+}
+.section[id="champions"]::before{
+  background-image:url("https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/1999-10-07/019.jpg");
+  background-position:right 35%;
+}
+.section[id="the-circuit"]::before{
+  background-image:url("https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/1999-08-05/014.jpg");
+  background-position:left 22%;
+  mask-image:radial-gradient(ellipse at 27% 25%,#000 8%,rgba(0,0,0,.72) 35%,transparent 78%);
+}
+.section[id="the-press"]::before{
+  background-image:url("https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/1999-04-08/006.jpg");
+  background-position:right top;
+  background-size:clamp(480px,70%,820px) auto;
+  mask-image:radial-gradient(ellipse 100% 560px at 77% 100px,#000 8%,rgba(0,0,0,.68) 36%,transparent 78%);
+}
+.section[id="legacy"]::before{
+  background-image:url("https://newspapers.uppermidwestautoracingmuseum.org/newspapers/midwest-racing-news/2005-10-19/005.jpg");
+  background-position:right 22%;
+}
+@media(max-width:850px){
+  .hero::before{background-size:100% auto;background-position:center top;opacity:.17;mask-image:radial-gradient(ellipse at 45% 25%,#000 10%,rgba(0,0,0,.65) 34%,transparent 76%)}
+  .section::before{opacity:.11;background-size:100% auto}
+}
+@media print{
+  .hero::before,.section::before{display:none}
+}
