@@ -7,6 +7,8 @@ const vercauterenHero = getPhotoUrl('photos/master/brown-county-speedway/1972/br
 
 const millerHero = getPhotoUrl('photos/master/rice-lake-speedway/1993/rice-lake-speedway_1993_duane-mahder_neil-miller_photo_001.jpg')
 
+const marsHero = getPhotoUrl('photos/master/wisconsin-international-raceway/2003/wisconsin-international-raceway_2003_jeff-vanoudenhoven_corey-juelich_photo_112.jpg')
+
 export default function MuseumRoomsPage() {
   return (
     <main className={styles.roomsPage}>
@@ -23,6 +25,16 @@ export default function MuseumRoomsPage() {
 
       <div className={styles.roomsShell}>
         <div className={styles.roomsGrid}>
+          <Link href="/rooms/mars-late-model-series" className={styles.roomCard}>
+            <img src={marsHero} alt="Jeff Van Oudenhoven’s 2003 late model at Wisconsin International Raceway, photograph by Corey Juelich" className={styles.roomCardImage} />
+            <div className={styles.roomCardShade} />
+            <div className={styles.roomCardCopy}>
+              <span className={styles.roomNumber}>Room 004 • Series History • 1999–2005</span>
+              <h2>MARS Late Model Series</h2>
+              <p>Gary Vercauteren’s vision for independent Midwest touring late model racing, told through original MRN and CFRN pages, champions, race results and the tracks that hosted them.</p>
+              <span className={styles.roomCta}>Explore Room 004 →</span>
+            </div>
+          </Link>
           <Link href="/rooms/media-member-of-the-month/neil-miller" className={styles.roomCard}>
             <img src={millerHero} alt="1993 Rice Lake Speedway racing photograph credited to Neil Miller" className={styles.roomCardImage} />
             <div className={styles.roomCardShade} />
@@ -69,7 +81,7 @@ export default function MuseumRoomsPage() {
         </div>
 
         <div className={styles.roomsNote}>
-          Museum Rooms remain permanently available as new media exhibits rotate into view.
+          Museum Rooms remain permanently available as new exhibits are added.
           Future exhibits, including <strong>The Numbers of Dick Trickle</strong>, remain in development
           and have not yet been assigned a media-room number.
         </div>
