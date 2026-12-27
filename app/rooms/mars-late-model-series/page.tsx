@@ -292,6 +292,24 @@ const OFFICIAL_INDEX = [
 ]
 const OFFICIAL_FEATURED = [
   [
+    "2002 official season results index",
+    "2002",
+    "https://web.archive.org/web/20030208053007/http://www.racingmidwest.com/results/",
+    "The year-end index documents completed programs and rainouts; no Milwaukee Mile MARS event is listed."
+  ],
+  [
+    "2002 championship release",
+    "2002",
+    "https://web.archive.org/web/20021211062240/http://www.racingmidwest.com/press/mars_02champ_pr.html",
+    "A record 164 drivers competed, and Terry Baldry claimed his first MARS title. Includes the final top 30."
+  ],
+  [
+    "2002 season schedule",
+    "2002",
+    "https://web.archive.org/web/20020803120000/http://www.racingmidwest.com/mars_schedule.htm",
+    "The August archive capture records the planned schedule and the rescheduled 141 event."
+  ],
+  [
     "2000 final championship standings",
     "2000",
     "https://web.archive.org/web/20001215122200/http://www.racingmidwest.com/mars_points.htm",
@@ -433,7 +451,7 @@ export default async function MarsRoom() {
           const s = seasons.find(v=>v.year===year)
           return <article key={year}><span>{year}</span><Link href={'/drivers/'+CHAMPION_SLUGS[i]}><h3>{s?.champion_name || CHAMPIONS[i]}</h3></Link><Link href={SERIES+'/'+year}>{s?.races != null ? s.races + ' recorded features · ' : ''}Results & standings →</Link></article>
         })}</div>
-        {complete && <p className={styles.note}>Counts are from the detailed series archive, not a claim of a fully reconciled historical schedule. One winner-only 2002 Milwaukee entry remains under review.</p>}
+        {complete && <p className={styles.note}>Counts are from the detailed series archive, not a claim of a fully reconciled historical schedule. The original 2002 results index corroborates the 17 recorded features. A misdated winner-only Milwaukee entry has been retired: the official record places Dan Mills’s victory on June 30, 2001.</p>}
         {leaders.length>0 && <><h3 className={styles.subheading}>Leading recorded feature winners</h3><div className={styles.bars}>{leaders.map(([name,count])=><div key={name} className={styles.barRow}><span>{name}</span><div className={styles.barTrack}><b style={{width:(count/leaders[0][1]*100)+'%'}}/></div><strong>{count}</strong></div>)}</div></>}
         <p className={styles.note}>Race and win counts reflect the museum’s working series records; original race reports are used to resolve outstanding dates and finish orders.</p>
       </section>
@@ -459,7 +477,7 @@ export default async function MarsRoom() {
         <p className={styles.kicker}>The original series website</p><h2>RacingMidwest.com — the official archive</h2>
         <p>The Wayback Machine preserves the series’ original website, with results, schedule announcements, standings, rules and promotional material. These are primary sources, complementary to the museum’s newspaper archive.</p>
         <div className={styles.stats}><div><strong>151</strong><span>Drivers competed in 2000</span></div><div><strong>37.1</strong><span>Average cars per race in 2000</span></div><div><strong>50</strong><span>Published final standings for 2000</span></div><div><strong>{OFFICIAL_INDEX.length}</strong><span>Archived result-related page URLs</span></div></div>
-        <p>Source: the <a href={OFFICIAL_FEATURED[0][2]} target="_blank" rel="noopener noreferrer">official 2000 final standings</a>. All 50 published positions are now represented in the museum’s <Link href={SERIES+'/2000'}>2000 season standings</Link>. The site reports the participation total, but does not list every one of the 151 competitors in those final standings.</p>
+        <p>Source: the <a href="https://web.archive.org/web/20001215122200/http://www.racingmidwest.com/mars_points.htm" target="_blank" rel="noopener noreferrer">official 2000 final standings</a>. All 50 published positions are now represented in the museum’s <Link href={SERIES+'/2000'}>2000 season standings</Link>. The site reports the participation total, but does not list every one of the 151 competitors in those final standings.</p><p>The <a href="https://web.archive.org/web/20021211062240/http://www.racingmidwest.com/press/mars_02champ_pr.html" target="_blank" rel="noopener noreferrer">official 2002 championship release</a> reported a record <strong>164 different drivers</strong>. All 30 published final positions match the museum’s <Link href={SERIES+'/2002'}>2002 standings</Link>.</p>
         <h3 className={styles.subheading}>Selected original records</h3>
         <details className={styles.pressDetails} open><summary>Official documents and race reports<span>{OFFICIAL_FEATURED.length} featured sources</span></summary><ul>{OFFICIAL_FEATURED.map(([title,year,href,note])=><li key={href}><a href={href} target="_blank" rel="noopener noreferrer"><strong>{title}</strong><span>{year} · RacingMidwest.com / Internet Archive</span><p>{note}</p></a></li>)}</ul></details>
         <details className={styles.pressDetails}><summary>Archived race results index<span>{OFFICIAL_INDEX.length} indexed pages</span></summary><p className={styles.note}>An archived URL is not evidence that its complete result list has been reconciled. Pages may contain multiple features, qualifying races, provisional results or rainout announcements. Capture dates are not race dates.</p><div className={styles.index}>{OFFICIAL_INDEX.map(p=><a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.file} · archived {p.capture}{p.reviewed?' · retrieved':''}</a>)}</div></details>
