@@ -669,6 +669,61 @@ function getCfrn2005StorageIssues(): NewspaperIssue[] {
   return getCfrnStorageIssues(2005, CFRN_2005_PAGE_COUNTS)
 }
 
+// Verified Cloudflare R2 upload receipts for HRN, 1968–1969.
+// Use explicit public R2 URLs; these issues do not live in Supabase Storage.
+const HRN_R2_STORAGE_ROOT =
+  "https://newspapers.uppermidwestautoracingmuseum.org/newspapers/hawkeye-racing-news"
+
+const HRN_R2_PAGE_COUNTS: Record<string, number> = {
+  "1968-06-27": 24,
+  "1968-07-25": 24,
+  "1968-08-01": 24,
+  "1968-08-08": 24,
+  "1968-08-15": 24,
+  "1968-08-22": 24,
+  "1968-08-29": 24,
+  "1968-09-05": 24,
+  "1968-09-12": 24,
+  "1968-09-19": 24,
+  "1968-09-26": 20,
+  "1968-10-03": 12,
+  "1968-10-10": 8,
+  "1968-10-17": 8,
+  "1968-12-19": 48,
+  "1969-04-03": 16,
+  "1969-04-10": 12,
+  "1969-04-17": 16,
+  "1969-04-24": 16,
+  "1969-05-01": 16,
+  "1969-05-08": 20,
+  "1969-06-19": 24,
+  "1969-06-26": 24,
+  "1969-07-03": 20,
+  "1969-07-10": 24,
+  "1969-07-17": 24,
+  "1969-07-24": 24,
+  "1969-07-31": 24,
+}
+
+function getHrnR2Issues(): NewspaperIssue[] {
+  return Object.entries(HRN_R2_PAGE_COUNTS).map(([issueDate, pageCount]) => ({
+    slug: issueDate,
+    title: titleFromIsoDate(issueDate),
+    publication: "Hawkeye Racing News",
+    publicationSlug: "hawkeye-racing-news",
+    year: Number(issueDate.slice(0, 4)),
+    issueDate,
+    description: null,
+    coverImage: `${HRN_R2_STORAGE_ROOT}/${issueDate}/front-cover.jpg`,
+    backCoverImage: `${HRN_R2_STORAGE_ROOT}/${issueDate}/back-cover.jpg`,
+    thumbnail: `${HRN_R2_STORAGE_ROOT}/${issueDate}/thumbnail.jpg`,
+    pages: Array.from({ length: pageCount }, (_, i) =>
+      `${HRN_R2_STORAGE_ROOT}/${issueDate}/${String(i + 1).padStart(3, "0")}.jpg`
+    ),
+    featured: false,
+  }))
+}
+
 async function loadNewspaperIssues(): Promise<NewspaperIssue[]> {
   try {
     const manifestPath = path.join(
@@ -735,6 +790,7 @@ async function loadNewspaperIssues(): Promise<NewspaperIssue[]> {
     }
 
     for (const issue of [
+      ...getHrnR2Issues(),
       ...getMrn1978StorageIssues(),
       ...getCfrn1976StorageIssues(),
       ...getCfrn1980sStorageIssues(),
@@ -773,7 +829,7 @@ async function loadNewspaperIssues(): Promise<NewspaperIssue[]> {
 // Newspaper manifests and OCR-complete issue lists change only during imports.
 // Avoid rescanning the OCR tables for every individual issue visit.
 // Revalidate at most twice daily, while keeping the checked-in manifest fallback.
-const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v12"], {
+const cachedNewspaperIssues = unstable_cache(loadNewspaperIssues, ["museum-newspaper-archive-v13"], {
   revalidate: 43200,
   tags: ["museum-newspapers"],
 })
@@ -806,6 +862,7 @@ export async function getNewspaperIssue(
   }
 
   const known = [
+    ...getHrnR2Issues(),
     ...getMrn1978StorageIssues(),
     ...getCfrn1976StorageIssues(),
     ...getCfrn1980sStorageIssues(),
