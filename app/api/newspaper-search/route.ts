@@ -362,7 +362,9 @@ export async function GET(request: NextRequest) {
     const isNewspaper = row.document_type === "newspaper"
     const sourceName = SOURCE_NAMES[row.source_key] || row.source_key
     const documentTitle = isNewspaper ? sourceName : row.document_title
-    const scanUrl = `${MEDIA_BASE_URL}${row.storage_path}`
+    const scanUrl = isNewspaper && row.source_key === "hawkeye-racing-news" && row.storage_path.startsWith("newspapers/hawkeye-racing-news/")
+      ? `https://newspapers.uppermidwestautoracingmuseum.org/${row.storage_path}`
+      : `${MEDIA_BASE_URL}${row.storage_path}`
 
     let href: string
     if (isNewspaper) {
