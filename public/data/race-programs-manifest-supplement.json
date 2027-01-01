@@ -124,5 +124,41 @@
     "track_slug": "eastern-wisconsin-stock-car-association",
     "type": "yearbook",
     "pageCount": 37
+  },
+  {
+    "slug": "1980-asa-yearbook",
+    "title": "1980 ASA Annual",
+    "year": 1980,
+    "series": "ASA National Tour",
+    "series_slug": "asa-national-tour",
+    "type": "yearbook",
+    "pageCount": 36
+  },
+  {
+    "slug": "1982-asa-yearbook",
+    "title": "1982 ASA Annual",
+    "year": 1982,
+    "series": "ASA National Tour",
+    "series_slug": "asa-national-tour",
+    "type": "yearbook",
+    "pageCount": 36
+  },
+  {
+    "slug": "1985-asa-yearbook",
+    "title": "1985 ASA Annual",
+    "year": 1985,
+    "series": "ASA National Tour",
+    "series_slug": "asa-national-tour",
+    "type": "yearbook",
+    "pageCount": 40
+  },
+  {
+    "slug": "1987-asa-yearbook",
+    "title": "1987 ASA Record Book",
+    "year": 1987,
+    "series": "ASA National Tour",
+    "series_slug": "asa-national-tour",
+    "type": "yearbook",
+    "pageCount": 157
   }
 ]
