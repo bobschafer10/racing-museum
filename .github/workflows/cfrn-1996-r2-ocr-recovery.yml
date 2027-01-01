@@ -154,3 +154,5 @@ jobs:
           path: newspaper-ingestion-reports/
           retention-days: 90
           if-no-files-found: warn
+
+# January 10 upload confirmed; rerun verified 13-issue batch after current job.
