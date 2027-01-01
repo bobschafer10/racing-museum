@@ -242,6 +242,7 @@ const CFRN_1995_PAGE_COUNTS: Record<string, number> = {
 }
 
 const CFRN_1996_PAGE_COUNTS: Record<string, number> = {
+  "1996-01-10": 20,
   "1996-02-07": 24,
   "1996-03-06": 20,
   "1996-03-20": 20,
