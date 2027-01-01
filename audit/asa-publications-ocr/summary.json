@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "1980-asa-yearbook",
+    "expected": 36,
+    "recognized": 36,
+    "review_pages": []
+  },
+  {
+    "slug": "1982-asa-yearbook",
+    "expected": 36,
+    "recognized": 36,
+    "review_pages": []
+  },
+  {
+    "slug": "1985-asa-yearbook",
+    "expected": 40,
+    "recognized": 40,
+    "review_pages": []
+  },
+  {
+    "slug": "1987-asa-yearbook",
+    "expected": 157,
+    "recognized": 157,
+    "review_pages": []
+  }
+]
