@@ -1,0 +1,148 @@
+name: Complete 1996 CFRN R2 OCR recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cfrn-1996-r2-ocr-recovery.yml'
+permissions:
+  contents: write
+concurrency:
+  group: newspapers-r2-verified-migration
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install verified ingestion dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-eng
+          python -m pip install 'boto3>=1.35,<2' 'requests>=2.32,<3'
+          python -m unittest discover -s tests -p test_finalize_newspaper_batch.py
+      - name: Verify existing R2 scans and index missing OCR
+        env:
+          SUPABASE_URL: ${{ secrets.MIGRATION_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.MIGRATION_SUPABASE_SERVICE_ROLE_KEY }}
+          R2_ENDPOINT: ${{ secrets.MIGRATION_R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.MIGRATION_R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.MIGRATION_R2_SECRET_ACCESS_KEY }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          python -u - <<'PY'
+          import json, os, re, sys
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          import boto3
+          from botocore.config import Config
+          sys.path.insert(0, 'scripts')
+          import finalize_newspaper_batch as f
+          f.PUBLICATION='checkered-flag-racing-news'
+          f.ROOT='newspapers/'+f.PUBLICATION
+          f.BUCKET='umarm-newspapers'
+          f.base=os.environ['SUPABASE_URL'].rstrip('/')
+          assert f.base=='https://szvkleurojiwqkkztxtr.supabase.co'
+          key=os.environ['SUPABASE_SERVICE_ROLE_KEY']
+          f.headers={'apikey':key,'Content-Type':'application/json'}
+          if not key.startswith('sb_secret_'): f.headers['Authorization']='Bearer '+key
+          f.url=f.base+'/rest/v1/newspaper_ocr_pages'
+          f.r2=boto3.client('s3',endpoint_url=os.environ['R2_ENDPOINT'],aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],region_name='auto',config=Config(signature_version='s3v4',retries={'max_attempts':5,'mode':'standard'},s3={'addressing_style':'path'}))
+          dates=['1996-01-10','1996-03-20','1996-07-03','1996-07-10','1996-07-24','1996-07-31','1996-08-14','1996-08-21','1996-08-28','1996-09-11','1996-09-18','1996-10-16','1996-11-13']
+          known={'1996-08-14':36,'1996-08-21':40,'1996-08-28':36,'1996-09-11':28,'1996-09-18':24,'1996-10-16':28,'1996-11-13':28}
+          issues={}
+          # Preflight all 13 before OCR writes; validate exact ordered metadata and actual R2 key inventory.
+          for date in dates:
+              prefix=f'{f.ROOT}/{date}/'
+              response=f.r2.get_object(Bucket=f.BUCKET,Key=prefix+'newspaper.json')
+              try: meta=json.loads(response['Body'].read())
+              finally: response['Body'].close()
+              labels=[urlsplit(p).path.split('/')[-1] for p in meta['pages']]
+              n=len(labels)
+              assert 1<=n<=100 and labels==f.labels_for(n),date
+              assert meta['publicationSlug']==f.PUBLICATION and meta['issueDate']==date,date
+              assert date not in known or known[date]==n,(date,n,known.get(date))
+              objects={obj['Key']:obj['Size'] for page in f.r2.get_paginator('list_objects_v2').paginate(Bucket=f.BUCKET,Prefix=prefix) for obj in page.get('Contents',[])}
+              expected={prefix+name for name in labels+['front-cover.jpg','back-cover.jpg','thumbnail.jpg','newspaper.json']}
+              assert expected.issubset(objects) and all(objects[k]>0 for k in expected),date
+              assert {k for k in objects if re.fullmatch(re.escape(prefix)+r'\d+\.jpg',k)}=={prefix+name for name in labels},date
+              previous=f.rows_for(date)
+              assert set(previous).issubset({prefix+name for name in labels}),date
+              issues[date]=n
+              print(f'R2 PREFLIGHT VERIFIED {date}: {n} pages',flush=True)
+          assert len(issues)==13 and sum(issues.values())==400,issues
+          out=Path('newspaper-ingestion-reports');out.mkdir(exist_ok=True)
+          report={}
+          for date,n in issues.items():
+              prefix=f'{f.ROOT}/{date}/'
+              response=f.r2.get_object(Bucket=f.BUCKET,Key=prefix+'newspaper.json')
+              try: meta=json.loads(response['Body'].read())
+              finally: response['Body'].close()
+              labels=[urlsplit(p).path.split('/')[-1] for p in meta['pages']]
+              assert meta['publicationSlug']==f.PUBLICATION and meta['issueDate']==date and labels==f.labels_for(n),date
+              for name in ['front-cover.jpg','back-cover.jpg','thumbnail.jpg']:
+                  assert f.r2.head_object(Bucket=f.BUCKET,Key=prefix+name)['ContentLength']>0
+              previous=f.rows_for(date)
+              expected={prefix+name for name in labels}
+              assert set(previous).issubset(expected),date
+              print(f'{date}: {n} R2 pages; {sum(f.layout_ready(r) for r in previous.values())} previously complete',flush=True)
+              with ThreadPoolExecutor(max_workers=3) as pool:
+                  jobs={pool.submit(f.process,date,label,previous.get(prefix+label)):label for label in labels}
+                  for job in as_completed(jobs): print(date,jobs[job],job.result(),flush=True)
+              rows=f.rows_for(date)
+              assert set(rows)==expected and all(f.layout_ready(r) for r in rows.values()),date
+              report[date]={'verified_pages':len(rows),'expected_pages':n}
+              (out/'cfrn-1996-verification.json').write_text(json.dumps(report,indent=2))
+              print(f'VERIFIED {date}: {n} pages',flush=True)
+          assert sum(r['verified_pages'] for r in report.values())==400
+          
+          PY
+      - name: Publish verified 1996 inventory (28 issues, 794 pages)
+        if: success()
+        run: |
+          set -euo pipefail
+          git pull --ff-only origin main
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          report=json.loads(Path('newspaper-ingestion-reports/cfrn-1996-verification.json').read_text())
+          assert len(report)==13 and sum(r['verified_pages'] for r in report.values())==400
+          p=Path('lib/newspapers.ts');s=p.read_text()
+          match=re.search(r'const CFRN_1996_PAGE_COUNTS: Record<string, number> = \{[\s\S]*?\n\}',s)
+          assert match
+          counts={d:int(n) for d,n in re.findall(r'"(1996-\d{2}-\d{2})": (\d+),',match.group())}
+          assert len(counts) in range(15,29)
+          for date,r in report.items():
+              n=r['verified_pages']
+              assert date not in counts or counts[date]==n
+              counts[date]=n
+          assert len(counts)==28 and sum(counts.values())==794
+          new='const CFRN_1996_PAGE_COUNTS: Record<string, number> = {\n'+''.join(f'  "{d}": {n},\n' for d,n in sorted(counts.items()))+'}'
+          s=s[:match.start()]+new+s[match.end():]
+          note='  "1996-11-13": "The supplied scans of printed pages 19 and 20 are partial; all available material is preserved.",'
+          if '"1996-11-13": "The supplied scans' not in s:
+              marker='const CFRN_STORAGE_NOTES: Record<string, string> = {'
+              assert marker in s
+              s=s.replace(marker,marker+'\n'+note,1)
+          p.write_text(s)
+          
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add lib/newspapers.ts
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish 13 verified 1996 CFRN editions'
+          git push origin HEAD:main
+      - name: Retain verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfrn-1996-ocr-verification-${{ github.run_id }}
+          path: newspaper-ingestion-reports/
+          retention-days: 90
+          if-no-files-found: warn
