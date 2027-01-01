@@ -1,0 +1,136 @@
+name: ASA Publications OCR 2027-01
+on:
+  push:
+    paths:
+      - '.github/workflows/ocr-asa-publications-2027-01.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: asa-publications-ocr-2027-01
+  cancel-in-progress: false
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {slug: "1980-asa-yearbook", year: 1980, start: 1, end: 36, title: "1980 ASA Annual"}
+          - {slug: "1982-asa-yearbook", year: 1982, start: 1, end: 36, title: "1982 ASA Annual"}
+          - {slug: "1985-asa-yearbook", year: 1985, start: 1, end: 40, title: "1985 ASA Annual"}
+          - {slug: "1987-asa-yearbook", year: 1987, start: 1, end: 53, title: "1987 ASA Record Book"}
+          - {slug: "1987-asa-yearbook", year: 1987, start: 54, end: 106, title: "1987 ASA Record Book"}
+          - {slug: "1987-asa-yearbook", year: 1987, start: 107, end: 157, title: "1987 ASA Record Book"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing museum OCR engine
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install paddlepaddle==3.2.0 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
+          python -m pip install paddleocr==3.5.0 pillow
+      - name: OCR original ASA scans
+        env:
+          OCR_DOCUMENT_SLUG: ${{ matrix.slug }}
+          OCR_DOCUMENT_YEAR: ${{ matrix.year }}
+          OCR_DOCUMENT_TITLE: ${{ matrix.title }}
+          OCR_DOCUMENT_TYPE: yearbook
+          OCR_START: ${{ matrix.start }}
+          OCR_END: ${{ matrix.end }}
+          PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK: 'True'
+          FLAGS_enable_pir_api: '0'
+        run: |
+          python - <<'PY'
+          import os
+          from scripts.ocr_catalog_programs import run_chunk
+          run_chunk(int(os.environ['OCR_START']), int(os.environ['OCR_END']))
+          PY
+      - name: Preserve OCR data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asa-ocr-${{ matrix.slug }}-${{ matrix.start }}
+          path: audit-ocr/**/part-*.json
+          retention-days: 30
+          if-no-files-found: error
+  collect:
+    needs: ocr
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asa-ocr-*
+          merge-multiple: true
+          path: audit-ocr
+      - name: Validate page coverage and create OCR backups
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          counts = {'1980-asa-yearbook':36,'1982-asa-yearbook':36,'1985-asa-yearbook':40,'1987-asa-yearbook':157}
+          dest = Path('audit/asa-publications-ocr')
+          dest.mkdir(parents=True, exist_ok=True)
+          summary = []
+          for slug,n in counts.items():
+              rows=[]
+              for path in sorted((Path('audit-ocr')/slug).glob('part-*.json')):
+                  rows.extend(json.loads(path.read_text(encoding='utf-8')))
+              rows.sort(key=lambda r:r['page_number'])
+              assert [r['page_number'] for r in rows] == list(range(1,n+1)), f'{slug}: missing or duplicate pages'
+              assert all(r['document_slug']==slug and r['document_type']=='yearbook' and r['storage_path']==f"programs/{slug}/{r['page_number']:03d}.jpg" for r in rows),slug
+              folder=dest/slug
+              folder.mkdir(exist_ok=True)
+              for i in range(0,n,5):
+                  batch=rows[i:i+5]
+                  (folder/f"pages-{batch[0]['page_number']:03d}-{batch[-1]['page_number']:03d}.json").write_text(json.dumps(batch,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+              good=[r for r in rows if r['status']=='complete' and r['ocr_text'].strip()]
+              review=[r['page_number'] for r in rows if r not in good]
+              summary.append({'slug':slug,'expected':n,'recognized':len(good),'review_pages':review})
+          (dest/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
+          print(json.dumps(summary,indent=2),flush=True)
+          PY
+      - name: Commit audit records without overwriting other batches
+        run: |
+          set -euo pipefail
+          git config user.name museum-ocr-bot
+          git config user.email museum-ocr-bot@users.noreply.github.com
+          git add audit/asa-publications-ocr
+          git commit -m "Preserve ASA annuals and record book OCR" || true
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Index recognized pages in museum OCR database
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          key=os.environ.get('SUPABASE_SERVICE_ROLE_KEY','').strip()
+          if not key:
+              print('INDEX_STATUS=NEEDS_IMPORT: OCR backups committed; import through the authorized Supabase connector.',flush=True)
+              raise SystemExit(0)
+          endpoint='https://szvkleurojiwqkkztxtr.supabase.co/rest/v1/archive_ocr_pages?on_conflict=storage_path'
+          headers={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'}
+          indexed=0
+          for p in sorted(Path('audit/asa-publications-ocr').glob('*/pages-*.json')):
+              rows=[r for r in json.loads(p.read_text(encoding='utf-8')) if r['status']=='complete' and r['ocr_text'].strip()]
+              if not rows: continue
+              req=urllib.request.Request(endpoint,data=json.dumps(rows,ensure_ascii=False).encode(),headers=headers,method='POST')
+              with urllib.request.urlopen(req,timeout=120) as res:
+                  if res.status not in (200,201,204): raise RuntimeError(f'Unexpected response {res.status}')
+              indexed+=len(rows)
+          print(f'INDEX_STATUS=COMPLETE: {indexed} recognized pages indexed; review pages retained in audit.',flush=True)
+          PY
