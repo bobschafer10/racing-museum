@@ -41,6 +41,7 @@ jobs:
           from urllib.parse import urlsplit
           import boto3
           from botocore.config import Config
+          from botocore.exceptions import ClientError
           sys.path.insert(0, 'scripts')
           import finalize_newspaper_batch as f
           f.PUBLICATION='checkered-flag-racing-news'
@@ -54,12 +55,19 @@ jobs:
           f.url=f.base+'/rest/v1/newspaper_ocr_pages'
           f.r2=boto3.client('s3',endpoint_url=os.environ['R2_ENDPOINT'],aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],region_name='auto',config=Config(signature_version='s3v4',retries={'max_attempts':5,'mode':'standard'},s3={'addressing_style':'path'}))
           dates=['1996-01-10','1996-03-20','1996-07-03','1996-07-10','1996-07-24','1996-07-31','1996-08-14','1996-08-21','1996-08-28','1996-09-11','1996-09-18','1996-10-16','1996-11-13']
-          known={'1996-08-14':36,'1996-08-21':40,'1996-08-28':36,'1996-09-11':28,'1996-09-18':24,'1996-10-16':28,'1996-11-13':28}
+          known={'1996-01-10':20,'1996-03-20':20,'1996-07-03':36,'1996-07-10':40,'1996-07-24':32,'1996-07-31':32,'1996-08-14':36,'1996-08-21':40,'1996-08-28':36,'1996-09-11':28,'1996-09-18':24,'1996-10-16':28,'1996-11-13':28}
           issues={}
-          # Preflight all 13 before OCR writes; validate exact ordered metadata and actual R2 key inventory.
+          # Preflight the verified batch; permit only January 10 to remain pending if not uploaded.
           for date in dates:
               prefix=f'{f.ROOT}/{date}/'
-              response=f.r2.get_object(Bucket=f.BUCKET,Key=prefix+'newspaper.json')
+              try:
+                  response=f.r2.get_object(Bucket=f.BUCKET,Key=prefix+'newspaper.json')
+              except ClientError as exc:
+                  if date != '1996-01-10' or exc.response.get('Error',{}).get('Code') not in ('NoSuchKey','404','NotFound'):
+                      raise
+                  objects=[obj['Key'] for page in f.r2.get_paginator('list_objects_v2').paginate(Bucket=f.BUCKET,Prefix=prefix) for obj in page.get('Contents',[])]
+                  print(f'PENDING {date}: metadata missing; prefix contains {len(objects)} objects',flush=True)
+                  continue
               try: meta=json.loads(response['Body'].read())
               finally: response['Body'].close()
               labels=[urlsplit(p).path.split('/')[-1] for p in meta['pages']]
@@ -75,7 +83,7 @@ jobs:
               assert set(previous).issubset({prefix+name for name in labels}),date
               issues[date]=n
               print(f'R2 PREFLIGHT VERIFIED {date}: {n} pages',flush=True)
-          assert len(issues)==13 and sum(issues.values())==400,issues
+          assert len(issues) in (12,13) and sum(issues.values()) in (380,400),issues
           out=Path('newspaper-ingestion-reports');out.mkdir(exist_ok=True)
           report={}
           for date,n in issues.items():
@@ -99,10 +107,10 @@ jobs:
               report[date]={'verified_pages':len(rows),'expected_pages':n}
               (out/'cfrn-1996-verification.json').write_text(json.dumps(report,indent=2))
               print(f'VERIFIED {date}: {n} pages',flush=True)
-          assert sum(r['verified_pages'] for r in report.values())==400
+          assert sum(r['verified_pages'] for r in report.values())==sum(issues.values())
           
           PY
-      - name: Publish verified 1996 inventory (28 issues, 794 pages)
+      - name: Publish verified 1996 inventory
         if: success()
         run: |
           set -euo pipefail
@@ -111,7 +119,7 @@ jobs:
           import json,re
           from pathlib import Path
           report=json.loads(Path('newspaper-ingestion-reports/cfrn-1996-verification.json').read_text())
-          assert len(report)==13 and sum(r['verified_pages'] for r in report.values())==400
+          assert len(report) in (12,13) and sum(r['verified_pages'] for r in report.values()) in (380,400)
           p=Path('lib/newspapers.ts');s=p.read_text()
           match=re.search(r'const CFRN_1996_PAGE_COUNTS: Record<string, number> = \{[\s\S]*?\n\}',s)
           assert match
@@ -121,7 +129,7 @@ jobs:
               n=r['verified_pages']
               assert date not in counts or counts[date]==n
               counts[date]=n
-          assert len(counts)==28 and sum(counts.values())==794
+          assert (len(counts),sum(counts.values())) in ((27,774),(28,794))
           new='const CFRN_1996_PAGE_COUNTS: Record<string, number> = {\n'+''.join(f'  "{d}": {n},\n' for d,n in sorted(counts.items()))+'}'
           s=s[:match.start()]+new+s[match.end():]
           note='  "1996-11-13": "The supplied scans of printed pages 19 and 20 are partial; all available material is preserved.",'
@@ -136,7 +144,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add lib/newspapers.ts
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Publish 13 verified 1996 CFRN editions'
+          git commit -m 'Publish verified 1996 CFRN editions'
           git push origin HEAD:main
       - name: Retain verification report
         if: always()
