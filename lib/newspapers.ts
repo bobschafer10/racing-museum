@@ -244,6 +244,7 @@ const CFRN_1995_PAGE_COUNTS: Record<string, number> = {
 const CFRN_1996_PAGE_COUNTS: Record<string, number> = {
   "1996-02-07": 24,
   "1996-03-06": 20,
+  "1996-03-20": 20,
   "1996-04-03": 28,
   "1996-04-10": 16,
   "1996-04-17": 20,
@@ -253,9 +254,20 @@ const CFRN_1996_PAGE_COUNTS: Record<string, number> = {
   "1996-05-22": 32,
   "1996-06-05": 27,
   "1996-06-19": 32,
+  "1996-07-03": 36,
+  "1996-07-10": 40,
   "1996-07-17": 31,
+  "1996-07-24": 32,
+  "1996-07-31": 32,
+  "1996-08-14": 36,
+  "1996-08-21": 40,
+  "1996-08-28": 36,
   "1996-09-04": 32,
+  "1996-09-11": 28,
+  "1996-09-18": 24,
   "1996-10-02": 20,
+  "1996-10-16": 28,
+  "1996-11-13": 28,
   "1996-12-11": 32,
 }
 
@@ -358,6 +370,7 @@ const CFRN_2005_PAGE_COUNTS: Record<string, number> = {
 }
 
 const CFRN_STORAGE_NOTES: Record<string, string> = {
+  "1996-11-13": "The supplied scans of printed pages 19 and 20 are partial; all available material is preserved.",
   "2000-09-27": "Partial issue: printed page 19 is absent from the supplied scans; all available scans are retained.",
   "2005-06-15": "Partial issue: printed page 21 is absent from the supplied scans; all available scans are retained.",
   "2005-06-22": "Partial issue: printed pages 10-11 are absent from the supplied scans; all available scans are retained.",
