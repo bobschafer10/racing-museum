@@ -94,10 +94,35 @@ export default async function NewspapersPage() {
 
   return (
     <main className="ma-page">
+      <style>{`
+        @media (min-width: 1001px) {
+          .ma-hero-grid.ma-newspaper-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 39%); }
+        }
+        .ma-hero-media.ma-newspaper-mastheads {
+          display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px; width: 100%; max-width: 500px; justify-self: end;
+        }
+        .ma-newspaper-mastheads .ma-logo {
+          display: block; box-sizing: border-box; width: 100%; max-width: none;
+          height: 76px; padding: 10px; object-fit: contain;
+        }
+        .ma-newspaper-mastheads .ma-hrn-masthead {
+          grid-column: 1 / -1; justify-self: center;
+          width: calc((100% - 12px) / 2); height: 100px; object-fit: cover;
+          object-position: center 52%;
+        }
+        @media (max-width: 1000px) {
+          .ma-newspaper-mastheads { justify-self: start; }
+        }
+        @media (max-width: 480px) {
+          .ma-newspaper-mastheads .ma-logo { height: 58px; padding: 6px; }
+          .ma-newspaper-mastheads .ma-hrn-masthead { height: 78px; }
+        }
+      `}</style>
       <section className="ma-hero" style={heroCover ? { backgroundImage: `linear-gradient(90deg,rgba(5,8,10,.97),rgba(5,8,10,.82) 50%,rgba(5,8,10,.48)),url(${heroCover})`, backgroundSize:'cover', backgroundPosition:'center 20%' } : undefined}>
         <div className="ma-hero-inner">
           <div className="ma-breadcrumbs"><Link href="/">Home</Link><span>›</span><Link href="/media">Media Archive</Link><span>›</span><span>Newspapers</span></div>
-          <div className="ma-hero-grid">
+          <div className="ma-hero-grid ma-newspaper-hero-grid">
             <div>
               <div className="ma-eyebrow">Searchable Newspaper Archive</div>
               <h1 className="ma-title">Racing Newspapers</h1>
@@ -105,8 +130,10 @@ export default async function NewspapersPage() {
               <p className="ma-lede">Browse digitized racing newspapers by publication, year, and issue—or search OCR-indexed pages for drivers, tracks, results, point standings, and the day-to-day history surrounding Upper Midwest racing.</p>
               <div className="ma-actions"><Link href="/media" className="ma-button">Back to Media Archive</Link><Link href="/media/race-programs" className="ma-button-ghost">Race Programs</Link></div>
             </div>
-            <div className="ma-hero-media">
-              {publications.slice(0,2).map(pub => PUBLICATION_LOGOS[pub.slug] ? <img key={pub.slug} src={PUBLICATION_LOGOS[pub.slug]} alt={pub.name} className="ma-logo" /> : null)}
+            <div className="ma-hero-media ma-newspaper-mastheads">
+              <img src={PUBLICATION_LOGOS["midwest-racing-news"]} alt="Midwest Racing News" className="ma-logo" />
+              <img src={PUBLICATION_LOGOS["checkered-flag-racing-news"]} alt="Checkered Flag Racing News" className="ma-logo" />
+              <img src={PUBLICATION_LOGOS["hawkeye-racing-news"]} alt="Hawkeye Racing News" className="ma-logo ma-hrn-masthead" />
             </div>
           </div>
           <div className="ma-stats">
